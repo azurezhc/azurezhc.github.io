@@ -38,7 +38,7 @@ https://docs.godotengine.org/zh-cn/4.x/tutorials/shaders/screen-reading_shaders.
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Shader%E6%95%99%E7%A8%8B\/13-%E5%B8%A7%E7%BC%93%E5%86%B2%E5%8C%BA\/"
-        },"genre": "posts","wordcount":  289 ,
+        },"genre": "posts","wordcount":  462 ,
         "url": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Shader%E6%95%99%E7%A8%8B\/13-%E5%B8%A7%E7%BC%93%E5%86%B2%E5%8C%BA\/","datePublished": "2026-08-05T00:00:00+00:00","dateModified": "2026-08-05T00:00:00+00:00","publisher": {
             "@type": "Organization",
             "name": ""},"author": {
@@ -91,7 +91,7 @@ https://docs.godotengine.org/zh-cn/4.x/tutorials/shaders/screen-reading_shaders.
             <div class="toc-content always-active" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">01UV坐标操控</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-05">2026-08-05</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 289 字&nbsp;
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-05">2026-08-05</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 462 字&nbsp;
                 <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 1 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
@@ -114,7 +114,32 @@ https://docs.godotengine.org/zh-cn/4.x/tutorials/shaders/screen-reading_shaders.
 <li>做一个完全跟角色上下对称的角色，放在人物脚底下。</li>
 <li>只在标记出的湖面区域，红色区域内，渲染这个倒着的人。</li>
 </ul>
-<p>由此来产生湖面倒影的效果。针对2D的像素风游戏，这是个很好的显示效果。需要注意的是，为了动画期间也能正确显示倒影效果，对称的角色，也需要同步动画播放。也就是逻辑上会复杂一些，需要同步处理。</p>
+<p>由此来产生湖面倒影的效果。针对2D的像素风游戏，这是个效果很不错。需要注意的是，为了动画期间也能正确显示倒影效果，对称的角色，也需要同步动画播放。也就是逻辑上会复杂一些，需要同步处理。</p>
+<p>为了标记湖面区域，这里就用到BackBufferCopy。具体来说是，有两层图层，地下一层湖面标记为红色，通过取该通道数据即可知道湖面显示区域。场景树结构如下</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-text">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">根节点
+</span></span><span class="line"><span class="cl">├── MaskLayer
+</span></span><span class="line"><span class="cl">├── BackBufferCopy // Copy Mode需要设置为 Viewport
+</span></span><span class="line"><span class="cl">├── VisibleLayer
+</span></span><span class="line"><span class="cl">├── Player
+</span></span><span class="line"><span class="cl">└── Reflection // 反射对象 附加shader 根据标记的区域来显示</span></span></code></pre></div></div>
+<p>shader部分则非常简单，如下</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">uniform</span> <span class="n">smapler2D</span> <span class="n">screen_texture</span> <span class="o">:</span> <span class="n">hint_screen_texture</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">(){</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec3</span> <span class="n">screen_color</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">screen_texture</span><span class="p">,</span> <span class="n">SCREEN_UV</span><span class="p">).</span><span class="n">r</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">water_a</span> <span class="o">=</span> <span class="n">screen_color</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">COLOR</span><span class="p">.</span><span class="n">a</span> <span class="o">*=</span> <span class="n">water_a</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
 </div><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">

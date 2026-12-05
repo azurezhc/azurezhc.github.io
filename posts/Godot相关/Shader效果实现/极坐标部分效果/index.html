@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>01UV坐标操控 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E6%9E%81%E5%9D%90%E6%A0%87%E9%83%A8%E5%88%86%E6%95%88%E6%9E%9C/">
+  <meta property="og:site_name" content="azurezhc的游戏开发人生">
+  <meta property="og:title" content="01UV坐标操控">
+  <meta property="og:description" content="极坐标效果 极坐标相关内容在教程的[02-护盾效果]，[07-三角函数]中都有涉及。这里在记录一下相关效果，来自于FencerDevLog。
+https://www.youtube.com/@FencerDevLog
+心形显示 最经典笛卡尔心形曲线是用极坐标描述的，即 $r=1-\sin(\theta)$。为此要使用极坐标结构，极坐标转换可通过中心化UV之后算出。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-29T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-29T00:00:00+00:00">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="01UV坐标操控">
+  <meta name="twitter:description" content="极坐标效果 极坐标相关内容在教程的[02-护盾效果]，[07-三角函数]中都有涉及。这里在记录一下相关效果，来自于FencerDevLog。
+https://www.youtube.com/@FencerDevLog
+心形显示 最经典笛卡尔心形曲线是用极坐标描述的，即 $r=1-\sin(\theta)$。为此要使用极坐标结构，极坐标转换可通过中心化UV之后算出。">
+<meta name="application-name" content="My cool site">
+<meta name="apple-mobile-web-app-title" content="My cool site">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E6%9E%81%E5%9D%90%E6%A0%87%E9%83%A8%E5%88%86%E6%95%88%E6%9E%9C/" /><link rel="prev" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E8%B0%83%E8%AF%95%E5%99%A8%E7%BB%93%E6%9E%84/" /><link rel="next" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "01UV坐标操控",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0\/%E6%9E%81%E5%9D%90%E6%A0%87%E9%83%A8%E5%88%86%E6%95%88%E6%9E%9C\/"
+        },"genre": "posts","wordcount":  1646 ,
+        "url": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0\/%E6%9E%81%E5%9D%90%E6%A0%87%E9%83%A8%E5%88%86%E6%95%88%E6%9E%9C\/","datePublished": "2026-10-29T00:00:00+00:00","dateModified": "2026-10-29T00:00:00+00:00","publisher": {
+            "@type": "Organization",
+            "name": ""},"author": {
+                "@type": "Person",
+                "name": "azurezhc"
+            },"description": ""
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || 'auto';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            document.body.setAttribute('theme', isDark? 'dark' : 'light');
+            document.body.setAttribute('cfg-theme', theme);
+          }
+
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="azurezhc的游戏开发人生">主页</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/%E7%A8%8B%E5%BA%8F%E7%9B%AE%E5%BD%95"> 程序 </a><a class="menu-item" href="/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95"> 数学 </a><a class="menu-item" href="/%E8%AE%BE%E8%AE%A1%E7%9B%AE%E5%BD%95"> 设计 </a><a class="menu-item" href="/%E6%9D%82%E8%B0%88%E7%9B%AE%E5%BD%95"> 杂谈 </a><span class="menu-item delimiter"></span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="azurezhc的游戏开发人生">主页</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><a class="menu-item" href="/%E7%A8%8B%E5%BA%8F%E7%9B%AE%E5%BD%95" title="">程序</a><a class="menu-item" href="/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95" title="">数学</a><a class="menu-item" href="/%E8%AE%BE%E8%AE%A1%E7%9B%AE%E5%BD%95" title="">设计</a><a class="menu-item" href="/%E6%9D%82%E8%B0%88%E7%9B%AE%E5%BD%95" title="">杂谈</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust" aria-hidden="true"></i>
+            </a></div>
+    </div>
+</header><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content always-active" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">01UV坐标操控</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-10-29">2026-10-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 1646 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 4 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#极坐标效果">极坐标效果</a></li>
+    <li><a href="#心形显示">心形显示</a></li>
+    <li><a href="#转动棋盘">转动棋盘</a></li>
+    <li><a href="#螺旋效果">螺旋效果</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h1 id="极坐标效果">极坐标效果</h1>
+<p>极坐标相关内容在教程的[02-护盾效果]，[07-三角函数]中都有涉及。这里在记录一下相关效果，来自于FencerDevLog。</p>
+<p><a class="link-markdown-demo-site" href="https://www.youtube.com/@FencerDevLog" rel="noopener">https://www.youtube.com/@FencerDevLog</a></p>
+<h1 id="心形显示">心形显示</h1>
+<p>最经典笛卡尔心形曲线是用极坐标描述的，即 $r=1-\sin(\theta)$。为此要使用极坐标结构，极坐标转换可通过中心化UV之后算出。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">center_uv</span> <span class="o">=</span> <span class="n">UV</span><span class="o">*</span><span class="mf">2.0</span><span class="o">-</span><span class="mf">1.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">atan</span><span class="p">(</span><span class="o">-</span><span class="n">center_uv</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="n">center_uv</span><span class="p">.</span><span class="n">x</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">dis</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="n">center_uv</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>而控制出现区域只要通过大小符号判断即可，这个可以通过<code>step(r,1-sin(theta))</code>来实现。剩下的便是通过函数更精确的描述想要的心形状。</p>
+<p>这里给出的函数曲线是</p>
+$$
+r=\sin(\theta)\sqrt{|\cos(\theta)|}/(\sin(\theta)+\frac{7}{4})-2\sin(\theta)+2;
+$$<p>为了方便看到整个显示效果添加了平移和径向缩放。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">center_uv</span> <span class="o">=</span> <span class="n">UV</span><span class="o">*</span><span class="mf">2.0</span><span class="o">-</span><span class="mf">1.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">center_uv</span><span class="o">=</span><span class="n">center_uv</span><span class="o">*</span><span class="n">zoom</span><span class="o">+</span><span class="n">offset</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>最后效果如下：</p>
+<center><img src="./p1.png"></center>
+<h1 id="转动棋盘">转动棋盘</h1>
+<p>这个效果其实主要是一个想法，将一个矩形区域图形，展到极坐标上面去。</p>
+<p>具体可以分为两部分</p>
+<ul>
+<li>矩形黑白棋盘格实现</li>
+<li>黑白棋盘格展到极坐标圆形上</li>
+</ul>
+<p>黑白棋盘格通过<code>floor</code>将区间映射到整数来得到。观察到棋盘排布的特点即$x+y$的奇偶性，可以如下实现：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">grid_site</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">UV</span><span class="o">*</span><span class="n">grid_size</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">grid_color</span> <span class="o">=</span> <span class="n">mod</span><span class="p">(</span><span class="n">grid_site</span><span class="p">.</span><span class="n">x</span><span class="o">+</span><span class="n">grid_site</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="mf">2.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">COLOR</span><span class="p">.</span><span class="n">rgb</span> <span class="o">=</span> <span class="k">vec3</span><span class="p">(</span><span class="n">grid_color</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">COLOR</span><span class="p">.</span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">;</span><span class="err">$$</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<center><img src="./p2.png"></center>
+<p>第二部分是坐标系转化，就是将计算的UV从矩形空间 $(x,y)\in [0,1]\times[0,1]$转换成极坐标的 $(r,\theta)\in [0,1]\times[0,1]$。这里会产生一个效果就是将一个矩形图样围绕中心原点进行了展开，效果如下：</p>
+<center><img src="./p3.png"></center>
+<p>操作很简单只要讲计算的矩形UV改成极坐标即可即</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 极坐标化</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">polar_uv</span> <span class="o">=</span> <span class="n">normal_uv_to_polar</span><span class="p">(</span><span class="n">UV</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 继续绘制棋盘</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>最后一部分，其实这里可以使用<code>floor</code>以外的函数，可以产生不同的花纹样式。这里只是用了<code>floor,mod</code>函数来产生周期黑边条纹效果。</p>
+<h1 id="螺旋效果">螺旋效果</h1>
+<p>螺旋实际大部分就依赖螺旋线效果。由此也可以进一步看到，所有效果都是跟数学公式的描述相关联。有几种螺旋线函数</p>
+<ul>
+<li>对数螺线：$r=ae^{k\phi}$</li>
+<li>阿基米德螺线：$r=b\phi$</li>
+</ul>
+<p>需要注意的是这里的$\phi$不再是$0\to 2\pi$，而是$\mathbb{R}$。即存在复角。但shader里面极角坐标直接求取范围只有$0\to 2\pi$。如果直接用极角来计算距离判断的方式会得到如下图形：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">float</span> <span class="n">draw_spiral1</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">,</span><span class="k">float</span> <span class="n">rotation</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">uv_radius</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="n">uv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">uv_phi</span> <span class="o">=</span> <span class="n">atan</span><span class="p">(</span><span class="n">uv</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="n">uv</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="o">+</span><span class="n">rotation</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 小于对数螺线值的部分显示为白色</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">step</span><span class="p">(</span><span class="n">uv_radius</span><span class="p">,</span><span class="n">spiral_dis</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="n">spiral_freq</span><span class="o">*</span><span class="n">uv_phi</span><span class="p">));</span>	
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">center_uv</span> <span class="o">=</span> <span class="n">UV</span><span class="o">-</span><span class="mf">0.5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">spiral_color</span> <span class="o">=</span> <span class="n">draw_spiral1</span><span class="p">(</span><span class="n">center_uv</span><span class="p">,</span><span class="mf">0.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">COLOR</span><span class="p">.</span><span class="n">rgb</span> <span class="o">=</span> <span class="k">vec3</span><span class="p">(</span><span class="n">spiral_color</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">COLOR</span><span class="p">.</span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<center><img src="./p4.png"></center>
+<p>显然曲线只有一圈，要延展开来极角范围就要扩展，这里的思路就是公式计算的时候判断通过$r$来反算$\phi$数值。示例如下：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">float</span> <span class="n">draw_spiral3</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">,</span><span class="k">float</span> <span class="n">rotation</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">uv_radius</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="n">uv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 角度映射为[-pi,pi]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">uv_phi</span> <span class="o">=</span> <span class="n">atan</span><span class="p">(</span><span class="n">uv</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="n">uv</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="o">+</span><span class="n">rotation</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 极角计算</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">spiral_phi</span> <span class="o">=</span> <span class="n">spiral_freq</span><span class="o">*</span><span class="n">log</span><span class="p">(</span><span class="n">spiral_dis</span><span class="o">*</span><span class="n">uv_radius</span><span class="p">)</span><span class="o">-</span><span class="n">uv_phi</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 周期角度映射到[0,1]范围</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">spiral_connect</span> <span class="o">=</span> <span class="n">mod</span><span class="p">(</span><span class="n">spiral_phi</span><span class="p">,</span><span class="n">TAU</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">spiral_connect</span><span class="o">/</span><span class="n">TAU</span><span class="p">;</span>	
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<center><img src="./p6.png"></center>
+<p><code>spiral_freq*log(spiral_dis*uv_radius)</code>实际只跟距离值有关系，表示该距离应该对应的螺旋角度。所以如果直接输出该图案会发现是个圆形图样。取某一个方向来看，这个值有内到外给出不同螺旋角，减去当前角度后按角度给出了偏差。所以取用mod统一到$[0,2\pi]$区间后，给出了周期性结构。即如图结构</p>
+<p>明白这个螺线效果之后，后续结果处理就很明确了，同时相同周期类型的极角螺线也可以类似处理。</p>
+<p>现在我们希望曲线有着从内向外的颜色渐变例如内部颜色更深，外层颜色更浅。在径向上颜色一致。</p>
+<p>那么现在已经有每个点对应的极角值，注意每一个螺线圆圈由内向外对应$[2k\pi,(2k+1)\pi]$范围，不同角度因为反算径向距离而形成螺线。所以为了只有径向可以把这部分映射到一个数值上。即如下方式</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">float</span> <span class="n">draw_spiral4</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">,</span><span class="k">float</span> <span class="n">rotation</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="k">float</span> <span class="n">uv_radius</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="n">uv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">   <span class="c1">// 角度映射为[-pi,pi]</span>
+</span></span><span class="line"><span class="cl">   <span class="k">float</span> <span class="n">uv_phi</span> <span class="o">=</span> <span class="n">atan</span><span class="p">(</span><span class="n">uv</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="n">uv</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="o">+</span><span class="n">rotation</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">   <span class="c1">// 极角计算</span>
+</span></span><span class="line"><span class="cl">   <span class="k">float</span> <span class="n">spiral_phi</span> <span class="o">=</span> <span class="n">spiral_freq</span><span class="o">*</span><span class="n">log</span><span class="p">(</span><span class="n">spiral_dis</span><span class="o">*</span><span class="n">uv_radius</span><span class="p">)</span><span class="o">-</span><span class="n">uv_phi</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">   <span class="c1">// 每个角度方向映射到一个整数上，并添加一个修正值</span>
+</span></span><span class="line"><span class="cl">   <span class="c1">// return (floor(spiral_phi/TAU)*TAU+uv_phi)*spiral_floor;	</span>
+</span></span><span class="line"><span class="cl">   <span class="c1">// 博主使用exp指数形式 这个表示看上去很像又算了一遍螺线径向距离</span>
+</span></span><span class="line"><span class="cl">   <span class="k">return</span> <span class="n">exp</span><span class="p">((</span><span class="n">floor</span><span class="p">(</span><span class="n">spiral_phi</span><span class="o">/</span><span class="n">TAU</span><span class="p">)</span><span class="o">*</span><span class="n">TAU</span><span class="o">+</span><span class="n">uv_phi</span><span class="p">)</span><span class="o">/</span><span class="n">spiral_freq</span><span class="p">)</span><span class="o">*</span><span class="n">spiral_floor</span><span class="p">;</span> 
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>通过调整参数后可以看到如下图样：</p>
+<center><img src="./p7.png"></center>
+<p>通过rotation可以改变图样转动。博主后续还添加了颜色过渡效果，其效果其实类似于之前<code>mod</code>版本形式。其实mod版本没有从内向外的颜色渐变效果，同时在每一个区间内从内向外的径向过渡不是线性的。为了有线性效果可以使用<code>uv_radius</code>来进行相减。后续实现效果有：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">float</span> <span class="n">draw_spiralExtra</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">,</span><span class="k">float</span> <span class="n">rotation</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 跟之前一致</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 距离上相减 形成径向线性过渡</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">abs</span><span class="p">(</span><span class="n">spiral_floor_radius</span><span class="o">-</span><span class="n">uv_radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// floor 函数 ceil 函数中值的最大值或混合效果</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">max</span><span class="p">(</span><span class="n">abs</span><span class="p">(</span><span class="n">uv_radius</span><span class="o">-</span><span class="n">spiral_floor_radius</span><span class="p">),</span><span class="n">abs</span><span class="p">(</span><span class="n">uv_radius</span><span class="o">-</span><span class="n">spiral_ceil_radius</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">mix</span><span class="p">(</span><span class="n">abs</span><span class="p">(</span><span class="n">uv_radius</span><span class="o">-</span><span class="n">spiral_floor_radius</span><span class="p">),</span><span class="n">abs</span><span class="p">(</span><span class="n">uv_radius</span><span class="o">-</span><span class="n">spiral_ceil_radius</span><span class="p">),</span><span class="n">spiral_balance</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+</div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-10-29</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E8%B0%83%E8%AF%95%E5%99%A8%E7%BB%93%E6%9E%84/" class="prev" rel="prev" title="01UV坐标操控"><i class="fas fa-angle-left" aria-hidden="true"></i>01UV坐标操控</a>
+            <a href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/" class="next" rel="next" title="01UV坐标操控">01UV坐标操控<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+</div>
+</article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.159.2">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 1.0.0"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2022 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">xxxx</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/copy-tex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/mhchem.min.js"></script><script>window.config={"comment":{},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false}};</script><script src="/js/theme.js"></script></body>
+</html>

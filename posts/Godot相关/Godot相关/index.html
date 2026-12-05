@@ -34,7 +34,7 @@ GodotShader 作为Shader来说，虽然每个引擎编辑shader的语言略有�
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Godot%E7%9B%B8%E5%85%B3\/"
-        },"genre": "posts","wordcount":  572 ,
+        },"genre": "posts","wordcount":  738 ,
         "url": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Godot%E7%9B%B8%E5%85%B3\/","datePublished": "2026-08-05T00:00:00+00:00","dateModified": "2026-08-05T00:00:00+00:00","publisher": {
             "@type": "Organization",
             "name": ""},"author": {
@@ -87,7 +87,7 @@ GodotShader 作为Shader来说，虽然每个引擎编辑shader的语言略有�
             <div class="toc-content always-active" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Godot相关</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-05">2026-08-05</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 572 字&nbsp;
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-05">2026-08-05</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 738 字&nbsp;
                 <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 2 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
@@ -98,7 +98,12 @@ GodotShader 作为Shader来说，虽然每个引擎编辑shader的语言略有�
   <ul>
     <li><a href="#godotshader">GodotShader</a>
       <ul>
-        <li><a href="#shader学习">Shader学习</a></li>
+        <li><a href="#shader学习">Shader学习</a>
+          <ul>
+            <li><a href="#godot2dshader">Godot2DShader</a></li>
+            <li><a href="#bookofshaders">BookOfShaders</a></li>
+          </ul>
+        </li>
         <li><a href="#shader效果">Shader效果</a></li>
       </ul>
     </li>
@@ -111,6 +116,7 @@ GodotShader 作为Shader来说，虽然每个引擎编辑shader的语言略有�
 <p>其中对Godot着色器的设计有很多介绍。其中有很多关键内置变量，内置函数的语义需要查阅这里。</p>
 <h2 id="shader学习">Shader学习</h2>
 <p>发现网上有一个不错的Godot Shader教程视频。教程由浅入深，所以这里记录其学习感悟与思考。这部分内容主要是一些偏2D实践向的内容，不涉及理论部分。具体的理论还需以图形学为基础。</p>
+<h3 id="godot2dshader">Godot2DShader</h3>
 <p>课程原网站[https://www.udemy.com/course/master-godot-shaders]</p>
 <p>课程在B站也可以找到翻译视频，教程视频由浅入深。这里主要记录一些感兴趣的实现部分。</p>
 <ul>
@@ -123,13 +129,24 @@ GodotShader 作为Shader来说，虽然每个引擎编辑shader的语言略有�
 <li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/07-%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0%E6%95%88%E6%9E%9C/" rel="noopener"><font size=4>07-三角函数效果</font></a></li>
 <li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/08-%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/" rel="noopener"><font size=4>08-基础溶解</font></a></li>
 <li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/09-%E7%9F%A9%E9%98%B5%E5%9F%BA%E7%A1%80/" rel="noopener"><font size=4>09-矩阵基础</font></a></li>
+<li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/10-Canvas%E7%9D%80%E8%89%B2%E5%99%A8/" rel="noopener"><font size=4>10-Canvas着色器</font></a></li>
+<li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/11-%E7%94%BB%E9%9D%A2%E6%94%BE%E5%A4%A7/" rel="noopener"><font size=4>11-画面放大</font></a></li>
+<li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/12-%E7%94%B5%E8%A7%86%E7%95%B8%E5%8F%98%E5%A4%B1%E7%9C%9F/" rel="noopener"><font size=4>12-电视畸变失真</font></a></li>
+<li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/13-%E5%B8%A7%E7%BC%93%E5%86%B2%E5%8C%BA/" rel="noopener"><font size=4>13-帧缓冲区</font></a></li>
+<li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/14-%E5%AD%90%E8%A7%86%E5%8F%A3/" rel="noopener"><font size=4>14-子视口</font></a></li>
+</ul>
+<h3 id="bookofshaders">BookOfShaders</h3>
+<p>这是Godot官方文档中引用的一本在线文档。这是对整个Shader概念的描述，不局限于Godot引擎等，其中也有部分非常有意思的只是，在此处记录一下。</p>
+<p>原网站[https://thebookofshaders.com/?lan=ch]</p>
+<ul>
+<li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/" rel="noopener"><font size=4>01-形状与图案</font></a></li>
 </ul>
 <h2 id="shader效果">Shader效果</h2>
 <p>这里主要记录看见的各种有意思的效果，尝试自己去复现类似效果结构，记录复刻，思考与感悟。</p>
 <ul>
 <li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/" rel="noopener"><font size=4>01-基础溶解</font></a></li>
 <li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%83%8F%E7%B4%A0%E5%8C%96%E6%B6%88%E8%9E%8D/" rel="noopener"><font size=4>02-像素化溶解</font></a></li>
-<li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E9%A2%9C%E8%89%B2%E5%9F%BA%E7%A1%80/" rel="noopener"><font size=4>03-像素化溶解</font></a></li>
+<li><a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E9%A2%9C%E8%89%B2%E5%9F%BA%E7%A1%80/" rel="noopener"><font size=4>03-颜色基础</font></a></li>
 </ul>
 </div><div class="post-footer" id="post-footer">
     <div class="post-info">

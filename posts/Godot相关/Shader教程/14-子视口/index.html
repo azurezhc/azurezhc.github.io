@@ -7,7 +7,8 @@
         <title>01UV坐标操控 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/14-%E5%AD%90%E8%A7%86%E5%8F%A3/">
   <meta property="og:site_name" content="azurezhc的游戏开发人生">
   <meta property="og:title" content="01UV坐标操控">
-  <meta property="og:description" content="0矩阵运算 矩阵运算实在是太熟悉了，这里只是简单说明一下矩阵记录。同时表明一下即使2Dshader也可以使用3维矩阵来操作化。">
+  <meta property="og:description" content="14-子视口 Godot中子视口的作用有点类似于RT。易用性上更高。其相当于将节点之下的一系列元素绘制在一张纹理上面。然后该纹理可以供其他节点使用绘制。
+子视口相关内容可以见官方文档">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -16,7 +17,8 @@
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="01UV坐标操控">
-  <meta name="twitter:description" content="0矩阵运算 矩阵运算实在是太熟悉了，这里只是简单说明一下矩阵记录。同时表明一下即使2Dshader也可以使用3维矩阵来操作化。">
+  <meta name="twitter:description" content="14-子视口 Godot中子视口的作用有点类似于RT。易用性上更高。其相当于将节点之下的一系列元素绘制在一张纹理上面。然后该纹理可以供其他节点使用绘制。
+子视口相关内容可以见官方文档">
 <meta name="application-name" content="My cool site">
 <meta name="apple-mobile-web-app-title" content="My cool site">
 <meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
@@ -32,7 +34,7 @@
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Shader%E6%95%99%E7%A8%8B\/14-%E5%AD%90%E8%A7%86%E5%8F%A3\/"
-        },"genre": "posts","wordcount":  62 ,
+        },"genre": "posts","wordcount":  925 ,
         "url": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Shader%E6%95%99%E7%A8%8B\/14-%E5%AD%90%E8%A7%86%E5%8F%A3\/","datePublished": "2026-08-05T00:00:00+00:00","dateModified": "2026-08-05T00:00:00+00:00","publisher": {
             "@type": "Organization",
             "name": ""},"author": {
@@ -85,8 +87,8 @@
             <div class="toc-content always-active" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">01UV坐标操控</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-05">2026-08-05</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 62 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 1 分钟&nbsp;</div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-05">2026-08-05</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 925 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 2 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -94,11 +96,88 @@
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
-    <li><a href="#0矩阵运算">0矩阵运算</a></li>
+    <li><a href="#14-子视口">14-子视口</a></li>
+    <li><a href="#基础使用">基础使用</a></li>
+    <li><a href="#x光透视效果">X光透视效果</a></li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content"><h1 id="0矩阵运算">0矩阵运算</h1>
-<p>矩阵运算实在是太熟悉了，这里只是简单说明一下矩阵记录。同时表明一下即使2Dshader也可以使用3维矩阵来操作化。</p>
+            </div><div class="content" id="content"><h1 id="14-子视口">14-子视口</h1>
+<p>Godot中子视口的作用有点类似于RT。易用性上更高。其相当于将节点之下的一系列元素绘制在一张纹理上面。然后该纹理可以供其他节点使用绘制。</p>
+<p>子视口相关内容可以见官方文档</p>
+<p><a class="link-markdown-demo-site" href="https://docs.godotengine.org/zh-cn/4.x/tutorials/shaders/using_viewport_as_texture.html" rel="noopener">https://docs.godotengine.org/zh-cn/4.x/tutorials/shaders/using_viewport_as_texture.html</a></p>
+<p>子视口这种RT有很多使用方式</p>
+<ul>
+<li>可以将很多纹理拼装成一个纹理</li>
+<li>多个面片组合图形，做整个的Alpha过渡</li>
+<li>将一个3D模型渲染在一个面片上</li>
+</ul>
+<h1 id="基础使用">基础使用</h1>
+<p>其使用方式如下图：</p>
+<center><img src="./p1.png"></center>
+<ul>
+<li>创建SubViewport对象，其下放多个Sprite2D节点(Inner1,Inner2)。</li>
+<li>SubViewport会申请绘制一个区域，并将其子节点绘制在一个Texture上面。此时屏幕中是看不到渲染对象。</li>
+<li>创建一个新的ShowSprite，可以选择SubViewport输出作为其贴图，最后会在ShowSprite上绘制出SubViewport绘制效果。</li>
+</ul>
+<p>这个效果可以方便的来做各种Shader效果叠加。例如Inner图片上有一个Shader效果后，外层ShowSprite上再叠加一个Shader效果。</p>
+<p>教程则是外部叠加一系列斜向渐变条纹，这个shader有两个主要部分n</p>
+<ul>
+<li>斜向的条纹纹理</li>
+<li>颜色渐变过渡</li>
+</ul>
+<p>条纹纹理可以通过如下方式创建</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">line_num</span> <span class="o">=</span> <span class="mi">20</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">line_width</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">(){</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">diagonal_pos</span> <span class="o">=</span> <span class="n">UV</span><span class="p">.</span><span class="n">x</span><span class="o">+</span><span class="n">UV</span><span class="p">.</span><span class="n">y</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">pattern</span> <span class="o">=</span> <span class="n">fract</span><span class="p">(</span><span class="n">diagonal_pos</span><span class="o">*</span><span class="n">line_num</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">line_gap</span> <span class="o">=</span> <span class="n">step</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span><span class="n">line_width</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">COLOR</span><span class="p">.</span><span class="n">rgb</span> <span class="o">=</span> <span class="n">mix</span><span class="p">(</span><span class="n">COLOR</span><span class="p">.</span><span class="n">rgb</span><span class="p">,</span><span class="k">vec3</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">),</span><span class="n">line_gap</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>实际上流程就是创建出线条样式，然后在对应方向上周期排列。</p>
+<p>第二部分颜色渐变则可以参考颜色基础部分，通过HSV空间和RGB空间转换来实现。就是，沿着斜向距离，逐步改变色相(Hue)值。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">(){</span>
+</span></span><span class="line"><span class="cl">	<span class="k">vec3</span> <span class="n">final_color</span> <span class="o">=</span> <span class="n">hsv_to_rgb</span><span class="p">(</span><span class="k">vec3</span><span class="p">(</span><span class="n">diagonal_pos</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">	<span class="n">COLOR</span><span class="p">.</span><span class="n">rgb</span> <span class="o">=</span> <span class="n">mix</span><span class="p">(</span><span class="n">COLOR</span><span class="p">.</span><span class="n">rgb</span><span class="p">,</span><span class="n">final_color</span><span class="p">,</span><span class="n">line_gap</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<h1 id="x光透视效果">X光透视效果</h1>
+<p>第二部分借助子视口实现了X光透视效果。实际上这里的做法跟Canvas屏幕着色器一样。需要先绘制一个Mask层，然后根据mask标记值绘制原始色彩或者透视效果。</p>
+<p>而这里则是用子视口的方式来框定要进行X光透视的区域。将需要进行X光透视的元素放在SubViewPort下面，这里使用TileMapLayer来进行处理。</p>
+<p>然后编写如下shader即可在自视口中，图素位置显示白色，没有区域显示黑色。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="c1">// 赋值subviewport输出的texture 用来采样标记</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2D</span> <span class="n">sub_viewport</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">viewport_size</span> <span class="o">=</span> <span class="k">vec2</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span><span class="mi">512</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">varying</span> <span class="k">vec2</span> <span class="n">world_pos</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// 有个很重要的点，就是要采样子视口贴图 所以要跟子视口的大小匹配</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// 同时转换到子视口UV坐标空间系下面去进行操作</span>
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">vertex</span><span class="p">(){</span>
+</span></span><span class="line"><span class="cl">    <span class="n">world_pos</span> <span class="o">=</span> <span class="p">(</span><span class="n">MODEL_MATRIX</span><span class="o">*</span><span class="k">vec4</span><span class="p">(</span><span class="n">VERTEX</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)).</span><span class="n">xy</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">(){</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">mask_uv</span> <span class="o">=</span> <span class="n">world_pos</span> <span class="o">/</span> <span class="n">viewport_size</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">viewport</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">sub_viewport</span><span class="p">,</span> <span class="n">mask_uv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">COLOR</span><span class="p">.</span><span class="n">rgb</span> <span class="o">=</span> <span class="k">vec3</span><span class="p">(</span><span class="n">viewport</span><span class="p">.</span><span class="n">a</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
 </div><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
