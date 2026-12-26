@@ -3,11 +3,73 @@
         <title>所有文章 - azurezhc的游戏开发人生</title>
         <link>http://azurezhc.github.io/posts/</link>
         <description>所有文章 | azurezhc的游戏开发人生</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</lastBuildDate><atom:link href="http://azurezhc.github.io/posts/" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sat, 26 Dec 2026 15:20:32 &#43;0800</lastBuildDate><atom:link href="http://azurezhc.github.io/posts/" rel="self" type="application/rss+xml" /><item>
+    <title></title>
+    <link>http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/000%E6%8B%86%E8%A7%A3%E6%A8%A1%E6%9D%BF/</link>
+    <pubDate>Sat, 26 Dec 2026 15:20:32 &#43;0800</pubDate>
+    <author>azurezhc</author>
+    <guid>http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/000%E6%8B%86%E8%A7%A3%E6%A8%A1%E6%9D%BF/</guid>
+    <description><![CDATA[<h1 id="游戏名称">游戏名称</h1>
+<h2 id="1-产品定位">1. 产品定位</h2>
+<ul>
+<li>目标玩家</li>
+<li>核心卖点</li>
+<li>同类竞品</li>
+<li>游戏时长</li>
+</ul>
+<h2 id="2-核心体验">2. 核心体验</h2>
+<ul>
+<li>玩家扮演什么角色</li>
+<li>玩家追求什么</li>
+<li>核心乐趣来自哪里</li>
+</ul>
+<h2 id="3-玩法循环">3. 玩法循环</h2>
+<ul>
+<li>10秒循环</li>
+<li>1分钟循环</li>
+<li>10分钟循环</li>
+<li>1小时循环</li>
+<li>长期循环</li>
+</ul>
+<h2 id="4-决策设计">4. 决策设计</h2>
+<ul>
+<li>玩家有哪些选择</li>
+<li>选择需要付出什么代价</li>
+<li>是否存在明显最优解</li>
+</ul>
+<h2 id="5-数值系统">5. 数值系统</h2>
+<ul>
+<li>成长曲线</li>
+<li>难度曲线</li>
+<li>资源产出与消耗</li>
+</ul>
+<h2 id="6-美术表现">6. 美术表现</h2>
+<ul>
+<li>配色</li>
+<li>构图</li>
+<li>动画</li>
+<li>特效</li>
+<li>UI</li>
+</ul>
+<h2 id="7-音频表现">7. 音频表现</h2>
+<ul>
+<li>音乐风格</li>
+<li>环境音</li>
+<li>操作反馈</li>
+<li>情绪变化</li>
+</ul>
+<h2 id="8-个人思考">8. 个人思考</h2>
+<ul>
+<li>最值得借鉴的三个设计</li>
+<li>最想改进的三个地方</li>
+<li>如果由我设计，会如何变化</li>
+</ul>]]></description>
+</item>
+<item>
     <title>01UV坐标操控</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/</guid>
     <description><![CDATA[<h1 id="基础溶解">基础溶解</h1>
 <p>这里主要记录扩展的溶解效果，基础溶解效果可以见<a class="link-markdown-demo-site" href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/08-%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/" rel="noopener"><font size=4>08-基础溶解</font></a></p>
@@ -16,8 +78,8 @@
 <item>
     <title>01UV坐标操控</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E6%9E%81%E5%9D%90%E6%A0%87%E9%83%A8%E5%88%86%E6%95%88%E6%9E%9C/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E6%9E%81%E5%9D%90%E6%A0%87%E9%83%A8%E5%88%86%E6%95%88%E6%9E%9C/</guid>
     <description><![CDATA[<h1 id="极坐标效果">极坐标效果</h1>
 <p>极坐标相关内容在教程的[02-护盾效果]，[07-三角函数]中都有涉及。这里在记录一下相关效果，来自于FencerDevLog。</p>
@@ -28,8 +90,8 @@
 <item>
     <title>01UV坐标操控</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E8%B0%83%E8%AF%95%E5%99%A8%E7%BB%93%E6%9E%84/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E8%B0%83%E8%AF%95%E5%99%A8%E7%BB%93%E6%9E%84/</guid>
     <description><![CDATA[<h1 id="调试器结构">调试器结构</h1>
 <p>相对于代码高级语言来说，Shader运行在GPU上。其数据运算流并行计算，所以其Debug方式也与普通程序有所差异。举例来说，对于程序来说，一个变量某一时刻往往有一给定数值，可以通过断点来查看，而Shader中变量可能根据其所在UV位置都有不一样的数值。</p>]]></description>
@@ -37,8 +99,8 @@
 <item>
     <title>01UV坐标操控</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E9%A2%9C%E8%89%B2%E5%9F%BA%E7%A1%80/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E9%A2%9C%E8%89%B2%E5%9F%BA%E7%A1%80/</guid>
     <description><![CDATA[<h1 id="颜色基础">颜色基础</h1>
 <p>主要记录一下颜色相关内容。色彩空间的描述方式有很多种，常见的描述有RGB，HSB等。知道其每个空间的特性，以及转化还是很有帮助的。</p>
@@ -48,8 +110,8 @@
 <item>
     <title>01UV坐标操控</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/07-%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0%E6%95%88%E6%9E%9C/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/07-%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0%E6%95%88%E6%9E%9C/</guid>
     <description><![CDATA[<h1 id="07三角函数效果">07三角函数效果</h1>
 <p>教程中用了大量篇幅来讲三角函数部分，并且进行了很多实操练习。在前面部分，也已经记录了三角函数部分的引用，详细可以见<a class="link-markdown-demo-site" href="../02护盾效果/index.md" rel="noopener">02护盾效果</a></p>
@@ -58,8 +120,8 @@
 <item>
     <title>01UV坐标操控</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/08-%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/08-%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/</guid>
     <description><![CDATA[<h1 id="08基础溶解">08基础溶解</h1>
 <p>这里主要还是记录一下教程中的基础溶解效果，更多的溶解效果在效果实现文档中去逐步探索。</p>
@@ -68,8 +130,8 @@
 <item>
     <title>01UV坐标操控</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/09-%E7%9F%A9%E9%98%B5%E5%9F%BA%E7%A1%80/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/09-%E7%9F%A9%E9%98%B5%E5%9F%BA%E7%A1%80/</guid>
     <description><![CDATA[<h1 id="09矩阵运算">09矩阵运算</h1>
 <p>矩阵运算实在是太熟悉了，这里只是简单说明一下矩阵记录。同时表明一下即使2Dshader也可以使用3维矩阵来操作化。</p>
@@ -78,8 +140,8 @@
 <item>
     <title>分形布朗运动</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/03-%E5%88%86%E5%BD%A2/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/03-%E5%88%86%E5%BD%A2/</guid>
     <description><![CDATA[<h1 id="分形布朗运动">分形布朗运动</h1>
 <p>本章的引子通过正弦波叠加来映入，正弦波是非常规律的结构。通过叠加不同振幅，频率的正弦波，会让整个波形变化看起来略显混沌，但任然保持波的连续结构。</p>]]></description>
@@ -87,8 +149,8 @@
 <item>
     <title>屏幕扭曲</title>
     <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%B1%8F%E5%B9%95%E6%89%AD%E6%9B%B2/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0800</pubDate>
+    <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%B1%8F%E5%B9%95%E6%89%AD%E6%9B%B2/</guid>
     <description><![CDATA[<h1 id="屏幕扭曲">屏幕扭曲</h1>
 <p>主要记录一些屏幕扭曲相关的效果以及实现，感悟。</p>
@@ -108,16 +170,6 @@
 </span></span><span class="line"><span class="cl">    <span class="n">COLOR</span> <span class="o">=</span> <span class="n">color</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
 <p>这端Shader产生的效果如下。当<code>distort_ratio</code>从0往正数增大的时候，图片会呈现出向内收缩的效果。当<code>distort_ratio</code>从0往负数减小的时候，图片会呈现出从内向外扩散涌现的效果。</p>]]></description>
-</item>
-<item>
-    <title>形状与图案</title>
-    <link>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/</link>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 &#43;0000</pubDate>
-    <author>xxxx</author>
-    <guid>http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/</guid>
-    <description><![CDATA[<h1 id="形状与图案">形状与图案</h1>
-<p>[形状]https://thebookofshaders.com/07/?lan=ch
-[图案]https://thebookofshaders.com/09/?lan=ch</p>]]></description>
 </item>
 </channel>
 </rss>
