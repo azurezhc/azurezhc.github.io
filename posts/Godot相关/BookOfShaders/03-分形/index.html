@@ -4,10 +4,10 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>01UV坐标操控 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/03-%E5%88%86%E5%BD%A2/">
+        <title>分形布朗运动 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/03-%E5%88%86%E5%BD%A2/">
   <meta property="og:site_name" content="azurezhc的游戏开发人生">
-  <meta property="og:title" content="01UV坐标操控">
-  <meta property="og:description" content="一个热爱游戏的平凡程序">
+  <meta property="og:title" content="分形布朗运动">
+  <meta property="og:description" content="分形布朗运动 本章的引子通过正弦波叠加来映入，正弦波是非常规律的结构。通过叠加不同振幅，频率的正弦波，会让整个波形变化看起来略显混沌，但任然保持波的连续结构。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -15,24 +15,24 @@
     <meta property="article:modified_time" content="2026-10-29T00:00:00+00:00">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="01UV坐标操控">
-  <meta name="twitter:description" content="一个热爱游戏的平凡程序">
+  <meta name="twitter:title" content="分形布朗运动">
+  <meta name="twitter:description" content="分形布朗运动 本章的引子通过正弦波叠加来映入，正弦波是非常规律的结构。通过叠加不同振幅，频率的正弦波，会让整个波形变化看起来略显混沌，但任然保持波的连续结构。">
 <meta name="application-name" content="My cool site">
 <meta name="apple-mobile-web-app-title" content="My cool site">
 <meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/03-%E5%88%86%E5%BD%A2/" /><link rel="prev" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/" /><link rel="next" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/03-%E5%88%86%E5%BD%A2/" /><link rel="prev" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%B1%8F%E5%B9%95%E6%89%AD%E6%9B%B2/" /><link rel="next" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/09-%E7%9F%A9%E9%98%B5%E5%9F%BA%E7%A1%80/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
     {
         "@context": "http://schema.org",
         "@type": "BlogPosting",
-        "headline": "01UV坐标操控",
+        "headline": "分形布朗运动",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/BookOfShaders\/03-%E5%88%86%E5%BD%A2\/"
-        },"genre": "posts","wordcount":  0 ,
+        },"genre": "posts","wordcount":  750 ,
         "url": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/BookOfShaders\/03-%E5%88%86%E5%BD%A2\/","datePublished": "2026-10-29T00:00:00+00:00","dateModified": "2026-10-29T00:00:00+00:00","publisher": {
             "@type": "Organization",
             "name": ""},"author": {
@@ -83,17 +83,58 @@
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">目录</h2>
             <div class="toc-content always-active" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">01UV坐标操控</h1><div class="post-meta">
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">分形布朗运动</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-10-29">2026-10-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 0 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 0 分钟&nbsp;</div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-10-29">2026-10-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 750 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 2 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
                     <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
                 </div>
-                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents"></nav></div>
-            </div><div class="content" id="content"></div><div class="post-footer" id="post-footer">
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#分形布朗运动">分形布朗运动</a></li>
+    <li><a href="#域翘曲domain-warping">域翘曲(Domain Warping)</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h1 id="分形布朗运动">分形布朗运动</h1>
+<p>本章的引子通过正弦波叠加来映入，正弦波是非常规律的结构。通过叠加不同振幅，频率的正弦波，会让整个波形变化看起来略显混沌，但任然保持波的连续结构。</p>
+<p>回想Perlin Noise。它的基本形式跟正弦波有点相似。振幅和频率有着某种变化，但振幅保持合理连续性。把不同缩放比例的Perlin Noise叠加在一起更容易制造出随即形态。</p>
+<p>通过在循环中叠加Noise，并以一定倍数(lacunarity)连续升高频率，同时以一定比例(gain)降低振幅，会给Noise添加更多细节。这项技术叫“分形布朗运动”(fractal Brownian Motion)，简称FBM。</p>
+<p>中循环次数一般称之为(octaves),提高频率倍数称之为(lacunarity)，振幅变化称之为(gain)。</p>
+<p>其实这个循环迭代过程可以注意到，虽然次数越来越多，自相似性质也越来越明显，曲线的局部和整体看起来很相似。这个过程跟数学上分形相对应。虽然我们不可能无限叠加得出最后的分形结构，但是随着叠加其会带有这个理论的特征。</p>
+<p>在原有噪音上叠加FBM秩序如下处理：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="c1">// 前面定义noise生成函数</span>
+</span></span><span class="line"><span class="cl"><span class="k">float</span> <span class="n">fbm</span> <span class="p">(</span><span class="k">in</span> <span class="k">vec2</span> <span class="n">st</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// Initial values</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">value</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">amplitude</span> <span class="o">=</span> <span class="mf">.5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">frequency</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">//</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// Loop of octaves</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mo">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">OCTAVES</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">value</span> <span class="o">+=</span> <span class="n">amplitude</span> <span class="o">*</span> <span class="n">noise</span><span class="p">(</span><span class="n">st</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">st</span> <span class="o">*=</span> <span class="mf">2.</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">amplitude</span> <span class="o">*=</span> <span class="mf">.5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">value</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>在Godot中对Value Noise叠加FBM后效果如下：</p>
+<center><img src="./p1.png"></center>
+<p>(这里用的随机函数不是<code>fract(sin(..))</code>方式。而是位移Hash计算)</p>
+<p>这项技术被广泛用于构造程序化风景。如山脉，湍流，山脊等效果概念。
+<a class="link-markdown-demo-site" href="https://iquilezles.org/articles/morenoise/" rel="noopener">https://iquilezles.org/articles/morenoise/</a></p>
+<h1 id="域翘曲domain-warping">域翘曲(Domain Warping)</h1>
+<p>从前面的构造可以看到，随着fbm函数的实现不同，结构的叠加方式不一样。对于最终形成的图案特点也会不一样。并且会带有fbm函数的特点。由此可以创造很多程序化结构。</p>
+<p>其中有一个部分就是用FBM来扭曲FBM空间，这会产生很多神奇的结构。具体可以参见：</p>
+<p><a class="link-markdown-demo-site" href="https://iquilezles.org/articles/warp/" rel="noopener">https://iquilezles.org/articles/warp/</a></p>
+</div><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
             <div class="post-info-mod">
@@ -114,8 +155,8 @@
         </section>
     </div>
 
-    <div class="post-nav"><a href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%9F%BA%E7%A1%80%E6%BA%B6%E8%A7%A3/" class="prev" rel="prev" title="01UV坐标操控"><i class="fas fa-angle-left" aria-hidden="true"></i>01UV坐标操控</a>
-            <a href="/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/" class="next" rel="next" title="01UV坐标操控">01UV坐标操控<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+    <div class="post-nav"><a href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%B1%8F%E5%B9%95%E6%89%AD%E6%9B%B2/" class="prev" rel="prev" title="屏幕扭曲"><i class="fas fa-angle-left" aria-hidden="true"></i>屏幕扭曲</a>
+            <a href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/09-%E7%9F%A9%E9%98%B5%E5%9F%BA%E7%A1%80/" class="next" rel="next" title="01UV坐标操控">01UV坐标操控<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
 </div>
 </article></div>
             </main><footer class="footer">

@@ -4,9 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>01UV坐标操控 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/">
+        <title>随机与噪声 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/">
   <meta property="og:site_name" content="azurezhc的游戏开发人生">
-  <meta property="og:title" content="01UV坐标操控">
+  <meta property="og:title" content="随机与噪声">
   <meta property="og:description" content="随机与噪声 [随机]https://thebookofshaders.com/10/?lan=ch [噪声]https://thebookofshaders.com/11/?lan=ch [网格噪声]https://thebookofshaders.com/12/?lan=ch">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
@@ -15,24 +15,24 @@
     <meta property="article:modified_time" content="2026-10-29T00:00:00+00:00">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="01UV坐标操控">
+  <meta name="twitter:title" content="随机与噪声">
   <meta name="twitter:description" content="随机与噪声 [随机]https://thebookofshaders.com/10/?lan=ch [噪声]https://thebookofshaders.com/11/?lan=ch [网格噪声]https://thebookofshaders.com/12/?lan=ch">
 <meta name="application-name" content="My cool site">
 <meta name="apple-mobile-web-app-title" content="My cool site">
 <meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/" /><link rel="prev" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/03-%E5%88%86%E5%BD%A2/" /><link rel="next" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/" /><link rel="prev" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/02-%E6%8A%A4%E7%9B%BE%E6%95%88%E6%9E%9C/" /><link rel="next" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
     {
         "@context": "http://schema.org",
         "@type": "BlogPosting",
-        "headline": "01UV坐标操控",
+        "headline": "随机与噪声",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/BookOfShaders\/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0\/"
-        },"genre": "posts","wordcount":  710 ,
+        },"genre": "posts","wordcount":  3624 ,
         "url": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/BookOfShaders\/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0\/","datePublished": "2026-10-29T00:00:00+00:00","dateModified": "2026-10-29T00:00:00+00:00","publisher": {
             "@type": "Organization",
             "name": ""},"author": {
@@ -83,10 +83,10 @@
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">目录</h2>
             <div class="toc-content always-active" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">01UV坐标操控</h1><div class="post-meta">
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">随机与噪声</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-10-29">2026-10-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 710 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 2 分钟&nbsp;</div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-10-29">2026-10-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 3624 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 8 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -96,7 +96,16 @@
   <ul>
     <li><a href="#随机与噪声">随机与噪声</a></li>
     <li><a href="#随机">随机</a></li>
-    <li><a href="#噪声">噪声</a></li>
+    <li><a href="#噪声">噪声</a>
+      <ul>
+        <li><a href="#value-noise">Value Noise</a></li>
+      </ul>
+    </li>
+    <li><a href="#simplex-noise">Simplex Noise</a></li>
+    <li><a href="#cellular-noise">Cellular Noise</a></li>
+    <li><a href="#voronoi算法">Voronoi算法</a></li>
+    <li><a href="#noise的使用">Noise的使用</a></li>
+    <li><a href="#godot中的noise">Godot中的Noise</a></li>
   </ul>
 </nav></div>
             </div><div class="content" id="content"><h1 id="随机与噪声">随机与噪声</h1>
@@ -124,10 +133,209 @@
 <p>这个随机函数重要的一个点其实在于$\sin$函数取小数部分。即<code>fract(sin(x)*1.0)</code>的计算。如果单纯取小数部分其实仍是连续的一段曲线样式。但是当整幅变大之后，去小数运算部分因为三角函数会呈现随机混沌的分布。可以参考如下图:</p>
 <center><img src="./p1.png"></center>
 <p>当振幅足够大，$\sin$函数运算后，带有无理数$\pi$的小数混沌性质被抽出来，可以看到整个点的分布随机化。但是可以注意到因为我们函数工具的影响，例如使用三角函数，在某些地方依然存在明显的规律性，例如在$\pi/2,-\pi/2$的地方。</p>
-<p>当到了2D UV材质的时候，$x$变量被方向投影所替换。由此可以生成整个2维空间上的随机分布。但实际上这个投影方向也很有讲究。因为点乘缘故所以整个随机分布会带有方向性。例如选取投影方向为$(1,0),(0,1)$这种小数部分很小的方向，那么整个随机值在该方向变化会呈现出很明显的相同特征：</p>
+<p>当到了2D UV材质的时候$x$变量被方向投影所替换。由此可以生成整个2维空间上的随机分布。但实际上这个投影方向也很有讲究。因为点乘缘故所以整个随机分布会带有方向性。例如选取投影方向为$(1,0),(0,1)$这种小数部分很小的方向，那么整个随机值在该方向变化会呈现出很明显的相同特征：</p>
 <center><img src="./p2.png"></center>
 <p>通过这类函数我们可以构造成一个在2D平面上的随机噪点图效果。</p>
 <h1 id="噪声">噪声</h1>
+<p>这里主要介绍2D平面上噪音的生成方式。前面的随机函数也可以针对2D平面生成随机点。但随机图像不具有平滑连续自然的特点。为了给出这样的随机图像，Ken Perlin给出了一个随机算法，即我们现在常说的Perlin Noise。下面开始的Noise并不是Perlin Noise但是一个好的出发点。</p>
+<h2 id="value-noise">Value Noise</h2>
+<p>Value Noise的计算方式粗略说有以下几步：</p>
+<ul>
+<li>将平面划分成为网格，针对每个格点给出一个随机值。</li>
+<li>针对网格中的坐标点通过双线性插值，给出该点的随机值。</li>
+</ul>
+<center><img src="./p3.png"></center>
+<p>其中每个格点位置的随机值可以通过前面的随机函数给出。</p>
+<p>而双线性插值则是由两点的线性插值自然拓展而来。</p>
+<p>假定有两个点 $Q_0,Q_1$ ，对应随机值 $R_0,R_1$ 。在两点连线上某点 $Q_t=(1-t)Q_0+tQ_1$ 的随机值，可以通过 $R_t=(1-t)R_0+tR_1$ 给出。这是一个线性插值的方式，即两点之间会呈现一个直线。而这个过程中，我们并不强制要求线性，我们可以做的比线性更好，只要我们保持 $t=0$ 时 $R_t=R_0$ ，$t=1$ 时 $R_t=R_1$ 即可。</p>
+<p>这个最直接的方式就是修改 $t$的映射函数，例如令 $u=f(t)，R_t=(1-u)R_0+uR_1$ 。当 $t=0$时 $u=0$ ，当 $t=1$时 $u=1$也可满足前述要求。对于shader来说，最简单直接的可以用<code>smoothstep</code>函数。也即 $u=3t^2-2t^3$ 。也可以自己定义这个过渡曲线。</p>
+<p>现在回到2D的双线性插值上面。对于网格中的点 $Q_{11},Q_{21},Q_{12},Q_{22}$我们可以通过如下图的方式得到：</p>
+<center><img src="./p4.png"></center>
+<ul>
+<li>先在 $X$方向上插值得出 $R_1,R_2$ 。</li>
+<li>再在 $Y$方向上插值得出 $P$ 。</li>
+</ul>
+<p>因为 $Q_{11},Q_{21},Q_{12},Q_{22}$ 为矩形四个顶点，所以 $P$的坐标可以表示为 $(x_p,y_p)=((1-u_1)x_1+u_1x_2,(1-u_2)y_1+u_2y_2)$。对应该点的随机值则有：</p>
+$$
+f(R_1)=(1-u_1)f(Q_{11})+u_1f(Q_{21})\\
+f(R_2)=(1-u_1)f(Q_{12})+u_1f(Q_{22})\\
+f(P)=(1-u_2)f(R_1)+u_2f(R_2)
+$$<p>这个计算过程转换成Shader即为：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">float</span> <span class="n">noise</span> <span class="p">(</span><span class="k">in</span> <span class="k">vec2</span> <span class="n">st</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">i</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">st</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">f</span> <span class="o">=</span> <span class="n">fract</span><span class="p">(</span><span class="n">st</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 给出四个格点的随机值</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">a</span> <span class="o">=</span> <span class="n">random</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">b</span> <span class="o">=</span> <span class="n">random</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">c</span> <span class="o">=</span> <span class="n">random</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">d</span> <span class="o">=</span> <span class="n">random</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// Smooth Interpolation</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 三次Hermine曲线</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">u</span> <span class="o">=</span> <span class="n">f</span><span class="o">*</span><span class="n">f</span><span class="o">*</span><span class="p">(</span><span class="mf">3.0</span><span class="o">-</span><span class="mf">2.0</span><span class="o">*</span><span class="n">f</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// u = smoothstep(0.,1.,f);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 按照双线性插值给出当前位置的随机值</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 此时格点位置都在整数点上，所以该点坐标插值的t 即小数部分 用来重新映射的u做插值</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">mix</span><span class="p">(</span><span class="n">mix</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">u</span><span class="p">.</span><span class="n">x</span><span class="p">),</span><span class="n">mix</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">u</span><span class="p">.</span><span class="n">x</span><span class="p">),</span><span class="n">u</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 下述公式跟上方等价 下述公式为网站中公式</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// return mix(a, b, u.x) +(c - a)* u.y * (1.0 - u.x) +(d - b) * u.x * u.y;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>这个Shader在godot中运行时，可能会出现明显的边界块状接缝。尺寸越大，这个随机效果产生的块状态越明显。效果如下：</p>
+<center><img src="./p5.png"></center>
+<p>这个经过研究，应该是因为随机函数的浮点误差导致的。即左右两个格点上相同边顶点的Noise数值计算不一样。这里使用传统的<code>fract(sin(...))</code>随机函数，其对精度误差非常敏感。即使出现细微误差也会导致随机值跳变，因而在连续边界上出现缝隙。可以考虑使用<strong>位运算或者整数哈希的随机函数</strong>。</p>
+<p>由此形成的Noise因为是由随机值之间插值而成，所以也被称之为Value Noise。其特点是噪音贴图明显的成块状。为了消除块状，后面Ken Perlin开发了另一种Noise算法 Gradient Noise，即梯度噪音。</p>
+<p>梯度噪音的步骤在于：</p>
+<ul>
+<li>矩形格点上的随机函数不是给出一个值，而是给出一个二维向量方向。</li>
+<li>从 $Q_{11},Q_{21},Q_{12},Q_{22}$ 点混合到目标点的随机数值时，用随机二维向量和到格点距离向量的点乘做双线性混合。</li>
+</ul>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">vec2</span> <span class="n">random2</span><span class="p">(</span><span class="k">vec2</span> <span class="n">st</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">    <span class="n">st</span> <span class="o">=</span> <span class="k">vec2</span><span class="p">(</span> <span class="n">dot</span><span class="p">(</span><span class="n">st</span><span class="p">,</span><span class="k">vec2</span><span class="p">(</span><span class="mf">127.1</span><span class="p">,</span><span class="mf">311.7</span><span class="p">)),</span>
+</span></span><span class="line"><span class="cl">                <span class="n">dot</span><span class="p">(</span><span class="n">st</span><span class="p">,</span><span class="k">vec2</span><span class="p">(</span><span class="mf">269.5</span><span class="p">,</span><span class="mf">183.3</span><span class="p">))</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="o">-</span><span class="mf">1.0</span> <span class="o">+</span> <span class="mf">2.0</span><span class="o">*</span><span class="n">fract</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">st</span><span class="p">)</span><span class="o">*</span><span class="mf">43758.5453123</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">float</span> <span class="n">noise</span> <span class="p">(</span><span class="k">in</span> <span class="k">vec2</span> <span class="n">st</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">i</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">st</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">f</span> <span class="o">=</span> <span class="n">fract</span><span class="p">(</span><span class="n">st</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 给出四个格点的随机值</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">a</span> <span class="o">=</span> <span class="n">random2</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">b</span> <span class="o">=</span> <span class="n">random2</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">c</span> <span class="o">=</span> <span class="n">random2</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">d</span> <span class="o">=</span> <span class="n">random2</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// Smooth Interpolation</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 三次Hermine曲线</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">u</span> <span class="o">=</span> <span class="n">f</span><span class="o">*</span><span class="n">f</span><span class="o">*</span><span class="p">(</span><span class="mf">3.0</span><span class="o">-</span><span class="mf">2.0</span><span class="o">*</span><span class="n">f</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">mix</span><span class="p">(</span><span class="n">mix</span><span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">f</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">)),</span>
+</span></span><span class="line"><span class="cl">                   <span class="n">dot</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">f</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">0.0</span><span class="p">)),</span> <span class="n">u</span><span class="p">.</span><span class="n">x</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">               <span class="n">mix</span><span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">f</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">)),</span>
+</span></span><span class="line"><span class="cl">                   <span class="n">dot</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">f</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">)),</span> <span class="n">u</span><span class="p">.</span><span class="n">x</span><span class="p">),</span> <span class="n">u</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>最后mix即将随机的二维向量跟坐标向量点乘之后，再按照双线性插值。</p>
+<p>再Godot中运行后，噪音贴图效果如下：</p>
+<center><img src="./p6.png"></center>
+<h1 id="simplex-noise">Simplex Noise</h1>
+<p>Simplex Noise由ken Perlin在2001年Siggraph上提出，其对比之前具有以下优化：</p>
+<ul>
+<li>有着更低的计算复杂度和更少的乘法计算。</li>
+<li>可以用更少的计算量达到更高的维度。</li>
+<li>制造出的 noise 没有明显的人工痕迹。</li>
+<li>有着定义得很精巧的连续的 gradients（梯度），可以大大降低计算成本。</li>
+</ul>
+<p>这里的核心想法是，把插值图形，从格点转换成三角形。对于N维空间来说如果使用正方形插值计算需要 $2^N$ 个点。而如果使用正三角形构成的多面体，则只需要 $N+1$ 个顶点。由于这种正三角形构成的多面体称之为单纯形(Simplex)所以也称之为Simplex Noise。</p>
+<p>对于2维来说，最直接的想法就是，将前面的矩形格点进行</p>
+<h1 id="cellular-noise">Cellular Noise</h1>
+<p>Cellular Noise也称之为网格噪声。其基于距离场，这里的距离是指到一个特征点集中点的距离的最近值。举例来说，假设有一个点集 $S=\{Q_1,\cdots,Q_n\}$，给定一个点$P$。那么该距离值即：</p>
+$$
+d(P,S)=\min(f_{dis}(P,Q_i))
+$$<p>即到点集中所有点距离的最小值，这里 $f_{dis}$ 表示距离计算方式。用代码来写可以这么写</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="k">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mo">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">TOTAL_POINTS</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">dist</span> <span class="o">=</span> <span class="n">distance</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">points</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">m_dist</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">m_dist</span><span class="p">,</span> <span class="n">dist</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>这个定义实际上跟计算几何中的Voronoi一致。实际上生成的图形也跟Voronoi图相关。</p>
+<p>现在基于for循环迭代的计算，其实对性能并不是很好。因为每一个像素都要计算到所有点的距离值，而且遍历次数随着点集大小增加。而不是一个给定话常量。</p>
+<p>Steven Worley的论文主要思想就是把空间切分成网格(cells)，每个网格对应一个特征点。那么需要计算像素点到相邻网格中特征点的距离即可。这样有如下方式来生成这个图：</p>
+<ul>
+<li>使用网格坐标结合随机函数生成一个特征点位置</li>
+<li>网格内的像素点计算他到特征点的距离值</li>
+<li>计算像素点到相邻网格中随机点的距离值</li>
+<li>最后结合得出最小距离</li>
+</ul>
+<p>这个其实有点计算几何中的优化方式。结合随机生成的特征点，该像素的距离值不可能大于所在的九宫格范围。</p>
+<p>shader代码如下</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">vec2</span> <span class="n">random2</span><span class="p">(</span><span class="k">vec2</span> <span class="n">p</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">fract</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="k">vec2</span><span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="k">vec2</span><span class="p">(</span><span class="mf">127.1</span><span class="p">,</span><span class="mf">311.7</span><span class="p">)),</span><span class="n">dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="k">vec2</span><span class="p">(</span><span class="mf">269.5</span><span class="p">,</span><span class="mf">183.3</span><span class="p">))))</span><span class="o">*</span><span class="mf">43758.5453</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">float</span> <span class="n">cellular_noise</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">i_uv</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">uv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">f_uv</span> <span class="o">=</span> <span class="n">fract</span><span class="p">(</span><span class="n">uv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">m_dist</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="k">int</span> <span class="n">y</span><span class="o">=-</span><span class="mi">1</span><span class="p">;</span><span class="n">y</span><span class="o">&lt;=</span><span class="mi">1</span><span class="p">;</span><span class="n">y</span><span class="o">++</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span><span class="p">(</span><span class="k">int</span> <span class="n">x</span><span class="o">=-</span><span class="mi">1</span><span class="p">;</span><span class="n">x</span><span class="o">&lt;=</span><span class="mi">1</span><span class="p">;</span><span class="n">x</span><span class="o">++</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">            <span class="k">vec2</span> <span class="n">neighbor</span> <span class="o">=</span> <span class="k">vec2</span><span class="p">(</span><span class="k">float</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="k">float</span><span class="p">(</span><span class="n">y</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">// cell中随机位一个点位 格点坐标给出随机point值</span>
+</span></span><span class="line"><span class="cl">            <span class="k">vec2</span> <span class="n">point</span> <span class="o">=</span> <span class="n">random2</span><span class="p">(</span><span class="n">i_uv</span><span class="o">+</span><span class="n">neighbor</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">            
+</span></span><span class="line"><span class="cl">            <span class="k">float</span> <span class="n">dist</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="n">neighbor</span><span class="o">+</span><span class="n">point</span><span class="o">-</span><span class="n">f_uv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">            <span class="n">m_dist</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">m_dist</span><span class="p">,</span><span class="n">dist</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">m_dist</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<center><img src="./p7.png"></center>
+<p>其实可以看到这个随机图似乎呈现细胞状。这就是Voronoi图的特点。其中每个白线部分，实际上是最近两点的平分线。整个Voronoi图也可以认为是由所有最近邻点对之间的平分线有机组合而成。</p>
+<h1 id="voronoi算法">Voronoi算法</h1>
+<p>由Cellular Noise进一步构造Voronoi图远没有看上去那么难。根据之前已经知道的信息，我们只需要添加关于最近特征点的向量值即可。即存储距离时不再直接使用<code>min</code>计算，而比较完同时存储向量值。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">struct</span> <span class="n">VoronoiData</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">dist</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">vector</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">VoronoiData</span> <span class="n">cellular_noise</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">//.......</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">dist</span><span class="o">&lt;</span><span class="n">m_dist</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">        <span class="n">m_dist</span> <span class="o">=</span> <span class="n">dist</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">data</span><span class="p">.</span><span class="n">vector</span> <span class="o">=</span> <span class="n">point</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<h1 id="noise的使用">Noise的使用</h1>
+<p>Noise技术细节有很多，但目的我认为都是为了产生带有某种特点的随机图样。用这些图样，可以做出很多视觉效果。这里可以看到几种用途：</p>
+<ul>
+<li>Noise溶解效果，用来作为遮罩，让溶解产生随机效果，模拟该种溶解效果。</li>
+<li>UV扰动，让UV带有偏移值，产生扭曲化的效果。</li>
+<li>随机的游走效果。</li>
+</ul>
+<p>这些实际凭借于使用者的感觉，经验，与艺术的融合。但不可否认，Noise 是实现效果中重要的组成部分。</p>
+<p>是时候仔细观察事物，去接受自然的启发，并用这项技术发现你自己的风景！</p>
+<h1 id="godot中的noise">Godot中的Noise</h1>
+<p>Godot中有自带的噪音贴图生成方式，即<code>NoiseTexture2D</code>。其实其内部已经内置了这些噪音的生成方式。并且融合了后续等用到分形的一些技术。所以对于这些噪音的实现，Godot中可以直接通过噪音贴图来产生同样的效果。</p>
+<p>Godot中NoiseTexuture2D提供的Noise类型有</p>
+<ul>
+<li>Simplex</li>
+<li>Simplex Smooth</li>
+<li>Cellular</li>
+<li>Perlin</li>
+<li>Value Cubic</li>
+<li>Value</li>
+</ul>
+<p>需要知道主要是技术参数的控制效果以及感觉，通过这些来制作想要的美术效果。</p>
 </div><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
@@ -149,8 +357,8 @@
         </section>
     </div>
 
-    <div class="post-nav"><a href="/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/03-%E5%88%86%E5%BD%A2/" class="prev" rel="prev" title="01UV坐标操控"><i class="fas fa-angle-left" aria-hidden="true"></i>01UV坐标操控</a>
-            <a href="/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/" class="next" rel="next" title="01UV坐标操控">01UV坐标操控<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+    <div class="post-nav"><a href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%99%E7%A8%8B/02-%E6%8A%A4%E7%9B%BE%E6%95%88%E6%9E%9C/" class="prev" rel="prev" title="02护盾效果"><i class="fas fa-angle-left" aria-hidden="true"></i>02护盾效果</a>
+            <a href="/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/" class="next" rel="next" title="形状与图案">形状与图案<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
 </div>
 </article></div>
             </main><footer class="footer">

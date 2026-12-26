@@ -4,9 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>01UV坐标操控 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/">
+        <title>形状与图案 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/">
   <meta property="og:site_name" content="azurezhc的游戏开发人生">
-  <meta property="og:title" content="01UV坐标操控">
+  <meta property="og:title" content="形状与图案">
   <meta property="og:description" content="形状与图案 [形状]https://thebookofshaders.com/07/?lan=ch [图案]https://thebookofshaders.com/09/?lan=ch">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
@@ -15,19 +15,19 @@
     <meta property="article:modified_time" content="2026-10-29T00:00:00+00:00">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="01UV坐标操控">
+  <meta name="twitter:title" content="形状与图案">
   <meta name="twitter:description" content="形状与图案 [形状]https://thebookofshaders.com/07/?lan=ch [图案]https://thebookofshaders.com/09/?lan=ch">
 <meta name="application-name" content="My cool site">
 <meta name="apple-mobile-web-app-title" content="My cool site">
 <meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/" /><link rel="prev" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/01-%E5%BD%A2%E7%8A%B6%E4%B8%8E%E5%9B%BE%E6%A1%88/" /><link rel="prev" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/" /><link rel="next" href="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%B1%8F%E5%B9%95%E6%89%AD%E6%9B%B2/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
     {
         "@context": "http://schema.org",
         "@type": "BlogPosting",
-        "headline": "01UV坐标操控",
+        "headline": "形状与图案",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
             "@type": "WebPage",
@@ -83,7 +83,7 @@
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">目录</h2>
             <div class="toc-content always-active" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">01UV坐标操控</h1><div class="post-meta">
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">形状与图案</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
             <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-10-29">2026-10-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 1768 字&nbsp;
                 <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 4 分钟&nbsp;</div>
@@ -277,7 +277,8 @@
         </section>
     </div>
 
-    <div class="post-nav"><a href="/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/" class="prev" rel="prev" title="01UV坐标操控"><i class="fas fa-angle-left" aria-hidden="true"></i>01UV坐标操控</a></div>
+    <div class="post-nav"><a href="/posts/Godot%E7%9B%B8%E5%85%B3/BookOfShaders/02-%E9%9A%8F%E6%9C%BA%E4%B8%8E%E5%99%AA%E5%A3%B0/" class="prev" rel="prev" title="随机与噪声"><i class="fas fa-angle-left" aria-hidden="true"></i>随机与噪声</a>
+            <a href="/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E5%B1%8F%E5%B9%95%E6%89%AD%E6%9B%B2/" class="next" rel="next" title="屏幕扭曲">屏幕扭曲<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
 </div>
 </article></div>
             </main><footer class="footer">

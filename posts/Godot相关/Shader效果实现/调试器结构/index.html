@@ -7,7 +7,7 @@
         <title>01UV坐标操控 - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/Godot%E7%9B%B8%E5%85%B3/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0/%E8%B0%83%E8%AF%95%E5%99%A8%E7%BB%93%E6%9E%84/">
   <meta property="og:site_name" content="azurezhc的游戏开发人生">
   <meta property="og:title" content="01UV坐标操控">
-  <meta property="og:description" content="调试器结构">
+  <meta property="og:description" content="调试器结构 相对于代码高级语言来说，Shader运行在GPU上。其数据运算流并行计算，所以其Debug方式也与普通程序有所差异。举例来说，对于程序来说，一个变量某一时刻往往有一给定数值，可以通过断点来查看，而Shader中变量可能根据其所在UV位置都有不一样的数值。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -16,7 +16,7 @@
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="01UV坐标操控">
-  <meta name="twitter:description" content="调试器结构">
+  <meta name="twitter:description" content="调试器结构 相对于代码高级语言来说，Shader运行在GPU上。其数据运算流并行计算，所以其Debug方式也与普通程序有所差异。举例来说，对于程序来说，一个变量某一时刻往往有一给定数值，可以通过断点来查看，而Shader中变量可能根据其所在UV位置都有不一样的数值。">
 <meta name="application-name" content="My cool site">
 <meta name="apple-mobile-web-app-title" content="My cool site">
 <meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
@@ -32,7 +32,7 @@
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0\/%E8%B0%83%E8%AF%95%E5%99%A8%E7%BB%93%E6%9E%84\/"
-        },"genre": "posts","wordcount":  5 ,
+        },"genre": "posts","wordcount":  1789 ,
         "url": "http:\/\/azurezhc.github.io\/posts\/Godot%E7%9B%B8%E5%85%B3\/Shader%E6%95%88%E6%9E%9C%E5%AE%9E%E7%8E%B0\/%E8%B0%83%E8%AF%95%E5%99%A8%E7%BB%93%E6%9E%84\/","datePublished": "2026-10-29T00:00:00+00:00","dateModified": "2026-10-29T00:00:00+00:00","publisher": {
             "@type": "Organization",
             "name": ""},"author": {
@@ -85,8 +85,8 @@
             <div class="toc-content always-active" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">01UV坐标操控</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-10-29">2026-10-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 5 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 1 分钟&nbsp;</div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-10-29">2026-10-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 1789 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 4 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -95,9 +95,153 @@
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
     <li><a href="#调试器结构">调试器结构</a></li>
+    <li><a href="#数值绘制">数值绘制</a></li>
+    <li><a href="#场绘制">场绘制</a></li>
   </ul>
 </nav></div>
             </div><div class="content" id="content"><h1 id="调试器结构">调试器结构</h1>
+<p>相对于代码高级语言来说，Shader运行在GPU上。其数据运算流并行计算，所以其Debug方式也与普通程序有所差异。举例来说，对于程序来说，一个变量某一时刻往往有一给定数值，可以通过断点来查看，而Shader中变量可能根据其所在UV位置都有不一样的数值。</p>
+<p>所以对于ShaderDebug需要一个不同角度的方式。部分来自于FencerDevLog。</p>
+<p><a class="link-markdown-demo-site" href="https://www.youtube.com/@FencerDevLog" rel="noopener">https://www.youtube.com/@FencerDevLog</a></p>
+<h1 id="数值绘制">数值绘制</h1>
+<p>这种方式适合全局参数，即该参数全局唯一。然后将该参数值直接绘制在屏幕上。</p>
+<p>实际绘制方式会回到单数字绘制。这里可以用多种方式，通用点如贴图查找位置方式，或者直接形状绘制。这里参考FencerDevLog采用形状绘制数码管的方式来显示数值。</p>
+<p>■ <font size=4><b>绘制单根数码管</b></font></p>
+<p>以中心UV为基础，中间区域绘制一个数码管标记，一根两端削尖的横线</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="c1">// 一根两端削尖的横线。交换 x、y 就可以画竖线。</span>
+</span></span><span class="line"><span class="cl"><span class="k">float</span> <span class="n">segment_distance</span><span class="p">(</span><span class="k">vec2</span> <span class="n">p</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">p</span> <span class="o">=</span> <span class="n">abs</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">max</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">y</span> <span class="o">-</span> <span class="mf">0.048</span><span class="p">,</span> <span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">p</span><span class="p">.</span><span class="n">y</span> <span class="o">-</span> <span class="mf">0.20</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.707107</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">fragment</span><span class="p">(){</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">mask</span> <span class="o">=</span> <span class="n">step</span><span class="p">(</span><span class="n">segment_distance</span><span class="p">(</span><span class="n">UV</span><span class="o">-</span><span class="mf">0.5</span><span class="p">),</span><span class="mf">0.01</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">COLOR</span> <span class="o">=</span> <span class="n">mix</span><span class="p">(</span><span class="n">background_color</span><span class="p">,</span> <span class="n">digit_color</span><span class="p">,</span> <span class="n">mask</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<center><img src="./p1.png"></center>
+<p>■ <font size=4><b>根据数字绘制数码管</b></font></p>
+<p>具体来说</p>
+<ul>
+<li>之前已经可以绘制一根横线，通过UV移动将该横线移动到对应位置。</li>
+<li>根据数字选择合适的数码管来进行绘制，这里用的是位标记的方式，具体方式可以见下图说明。</li>
+</ul>
+<center><img src="./p2.png"></center>
+<p>每个位置通过一个位标记指定，当渲染数字时，可以通过位或的关系直接选中要进行绘制的数码管。例如要绘制1需要绘制图中的2,4位数码管。那么对应位标记为$2+4=6$。</p>
+<p>所以绘制指定数字的数位管显示可以通过如下方式实现：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="c1">// 分表对应 0,1,2,3,4,5,6,7,8,9 以及 -(负号)</span>
+</span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="k">int</span> <span class="n">SEGMENTS</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span><span class="mi">63</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">79</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">109</span><span class="p">,</span> <span class="mi">125</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mi">111</span><span class="p">,</span> <span class="mi">64</span><span class="p">};</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">float</span> <span class="n">digit_distance</span><span class="p">(</span><span class="k">vec2</span> <span class="n">p</span><span class="p">,</span> <span class="k">int</span> <span class="n">digit</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 去对应的位掩码</span>
+</span></span><span class="line"><span class="cl">	<span class="k">int</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">SEGMENTS</span><span class="p">[</span><span class="n">digit</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">	<span class="k">float</span> <span class="n">d</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 看对应位是否存在1，绘制对应位置数位管 通过min的方式叠加在一起</span>
+</span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="p">((</span><span class="n">bits</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">!=</span> <span class="mo">0</span><span class="p">)</span>  <span class="p">{</span> <span class="n">d</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">segment_distance</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.44</span><span class="p">)));</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="p">((</span><span class="n">bits</span> <span class="o">&amp;</span> <span class="mi">2</span><span class="p">)</span> <span class="o">!=</span> <span class="mo">0</span><span class="p">)</span>  <span class="p">{</span> <span class="n">d</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">segment_distance</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">yx</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="o">-</span><span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">)));</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="p">((</span><span class="n">bits</span> <span class="o">&amp;</span> <span class="mi">4</span><span class="p">)</span> <span class="o">!=</span> <span class="mo">0</span><span class="p">)</span>  <span class="p">{</span> <span class="n">d</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">segment_distance</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">yx</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">)));</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="p">((</span><span class="n">bits</span> <span class="o">&amp;</span> <span class="mi">8</span><span class="p">)</span> <span class="o">!=</span> <span class="mo">0</span><span class="p">)</span>  <span class="p">{</span> <span class="n">d</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">segment_distance</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">)));</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="p">((</span><span class="n">bits</span> <span class="o">&amp;</span> <span class="mi">16</span><span class="p">)</span> <span class="o">!=</span> <span class="mo">0</span><span class="p">)</span> <span class="p">{</span> <span class="n">d</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">segment_distance</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">yx</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">0.22</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.22</span><span class="p">)));</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="p">((</span><span class="n">bits</span> <span class="o">&amp;</span> <span class="mi">32</span><span class="p">)</span> <span class="o">!=</span> <span class="mo">0</span><span class="p">)</span> <span class="p">{</span> <span class="n">d</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">segment_distance</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">yx</span> <span class="o">-</span> <span class="k">vec2</span><span class="p">(</span><span class="o">-</span><span class="mf">0.22</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.22</span><span class="p">)));</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="p">((</span><span class="n">bits</span> <span class="o">&amp;</span> <span class="mi">64</span><span class="p">)</span> <span class="o">!=</span> <span class="mo">0</span><span class="p">)</span> <span class="p">{</span> <span class="n">d</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">segment_distance</span><span class="p">(</span><span class="n">p</span><span class="p">));</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">d</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>■ <font size=4><b>拆分浮点数</b></font></p>
+<p>拆分数字过程是一个细节麻烦的过程。整体思路就是将数字拆成一个个数位，然后划分区域逐个绘制。而这个过程中要考虑小数点，正负号等各种因素，是一个细节调整的过程。这里只大致描述这个过程：</p>
+<ul>
+<li>先只考虑一个整数串部分，即一个整数，将其显示出来：</li>
+</ul>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">float</span> <span class="n">print_part</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">,</span> <span class="k">float</span> <span class="n">number</span><span class="p">,</span> <span class="k">int</span> <span class="n">decimals</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">result</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="k">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">8</span><span class="p">;</span><span class="n">i</span><span class="o">&gt;=</span><span class="mo">0</span><span class="p">;</span><span class="n">i</span><span class="o">--</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">int</span> <span class="n">digit_num</span> <span class="o">=</span> <span class="n">part_value</span><span class="o">/</span><span class="n">POW10</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="n">part_value</span><span class="o">-=</span><span class="n">digit_num</span><span class="o">*</span><span class="n">POW10</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="n">result</span> <span class="o">+=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">smoothstep</span><span class="p">(</span><span class="o">-</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="n">digit_distance</span><span class="p">(</span><span class="n">uv</span><span class="p">,</span> <span class="n">digit_num</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">        <span class="n">uv</span><span class="p">.</span><span class="n">x</span><span class="o">-=</span><span class="mf">0.6</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>思路很简单，截取每一位数字，然后在目前UV上绘制后，横向移动一定距离后再绘制下一个。根据之前描述，<code>digit_distance</code>会在中心绘制这个数字位。最简单为了显示这个数字绘制，外部通过UV偏移来指定区域即可。</p>
+<center><img src="./p3.png"></center>
+<p>现在只需要移除前导0即可显示整数部分。对于整数部分来说，未找到数字之前0都可不显示，所以补充标记为标记是否找到数字即可：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="k">float</span> <span class="n">print_part</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">,</span> <span class="k">float</span> <span class="n">number</span><span class="p">,</span> <span class="k">int</span> <span class="n">decimals</span><span class="p">,</span> <span class="k">bool</span> <span class="n">show_zero</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">//...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="k">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">8</span><span class="p">;</span><span class="n">i</span><span class="o">&gt;=</span><span class="mo">0</span><span class="p">;</span><span class="n">i</span><span class="o">--</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">i</span><span class="o">!=</span><span class="mo">0</span> <span class="o">&amp;&amp;</span> <span class="n">digit_num</span><span class="o">==</span><span class="mo">0</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">show_zero</span><span class="p">)</span> <span class="k">continue</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">show_zero</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>然后补齐小数部分。小数部分可以复用前面显示整数部分效果。我们通过移位来让小数部分变成整数但对于小数部分来说，移位个数部分需要前导0来占位。除此之外还需要注意的是，我们上述对UV进行的操作要传递到外部，所以可以如下修改最终的<code>print_part</code>函数。</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-glsl">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="c1">// UV改动要传递外侧</span>
+</span></span><span class="line"><span class="cl"><span class="k">float</span> <span class="n">print_part</span><span class="p">(</span><span class="k">inout</span> <span class="k">vec2</span> <span class="n">uv</span><span class="p">,</span> <span class="k">int</span> <span class="n">part_value</span><span class="p">,</span><span class="k">int</span> <span class="n">max_count</span><span class="p">,</span><span class="k">bool</span> <span class="n">show_zero</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">result</span><span class="o">=</span><span class="mf">0.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 最大位数限定 保留前导0是用到</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="k">int</span> <span class="n">i</span><span class="o">=</span><span class="n">max_count</span><span class="p">;</span><span class="n">i</span><span class="o">&gt;=</span><span class="mo">0</span><span class="p">;</span><span class="n">i</span><span class="o">--</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">int</span> <span class="n">digit_num</span> <span class="o">=</span> <span class="n">part_value</span><span class="o">/</span><span class="n">POW10</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">i</span><span class="o">!=</span><span class="mo">0</span> <span class="o">&amp;&amp;</span> <span class="n">digit_num</span><span class="o">==</span><span class="mo">0</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">show_zero</span><span class="p">)</span> <span class="k">continue</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">show_zero</span><span class="o">=</span><span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">part_value</span><span class="o">-=</span><span class="n">digit_num</span><span class="o">*</span><span class="n">POW10</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="n">result</span> <span class="o">+=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">smoothstep</span><span class="p">(</span><span class="o">-</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="n">digit_distance</span><span class="p">(</span><span class="n">uv</span><span class="p">,</span> <span class="n">digit_num</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">        <span class="n">uv</span><span class="p">.</span><span class="n">x</span><span class="o">-=</span><span class="mf">0.7</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">float</span> <span class="n">print_number</span><span class="p">(</span><span class="k">vec2</span> <span class="n">uv</span><span class="p">,</span> <span class="k">float</span> <span class="n">number</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">result</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 切分两部分 分别用print_part函数对应处理</span>
+</span></span><span class="line"><span class="cl">    <span class="k">int</span> <span class="n">integer_part</span> <span class="o">=</span> <span class="k">int</span><span class="p">(</span><span class="n">number</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">fract_part</span> <span class="o">=</span> <span class="n">fract</span><span class="p">(</span><span class="n">number</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">integer_result</span> <span class="o">=</span> <span class="n">print_part</span><span class="p">(</span><span class="n">uv</span><span class="p">,</span><span class="n">integer_part</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="k">false</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">result</span><span class="o">+=</span><span class="n">integer_result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 小数点部分显示</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">fract_part</span> <span class="o">&gt;</span> <span class="mf">0.0001</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">        <span class="n">result</span><span class="o">+=</span><span class="n">step</span><span class="p">(</span><span class="n">distance</span><span class="p">(</span><span class="n">uv</span><span class="p">,</span> <span class="k">vec2</span><span class="p">(</span><span class="o">-</span><span class="mf">0.36</span><span class="p">,</span><span class="mf">0.5</span><span class="p">)),</span><span class="mf">0.05</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">float</span> <span class="n">fract_result</span> <span class="o">=</span> <span class="n">print_part</span><span class="p">(</span><span class="n">uv</span><span class="p">,</span><span class="k">int</span><span class="p">(</span><span class="n">fract_part</span><span class="o">*</span><span class="mf">1000.0</span><span class="p">),</span><span class="mi">2</span><span class="p">,</span><span class="k">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">result</span><span class="o">+=</span><span class="n">fract_result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>这部分工具制作，有一部分思路已经回到了程序是编程的想法。这种方式比较清晰，例如我们已经有一个显示数字的函数，那么通过连续的平移操作我们便可以将显示效果打印在对应区域上。</p>
+<p>此外用AI来实现类似功能非常方便，但其中会添加很多细节处理。例如数字形状，间距拉伸等。除此之外，为了优化，还添加了根据数字切分等效果。根据需求情况可以逐步完善其显示方式。但总体的解决方案如此。AI代码会进一步将显示区域规整在给定的$[0,1]$区间内。</p>
+<p>有了这个工具之后可以方便的查看很多全局唯一的数值结构。方便理解某些内置变量的数值是多少。</p>
+<h1 id="场绘制">场绘制</h1>
+<p>大部分情况，Shader因为并行计算的原因。其输入往往是一个二维数值，甚至是一个二维场。即基于二维格点上$f(x,y)$这样一个函数。所以有些时候为了测试，可视化这个函数效果是必要的。</p>
+<p>对于二维数值来说$f(x,y)\to v$这样的函数来说，部分情况下，直接复制到三维颜色上通过灰度来观察，可以得到一个可视结果。</p>
 </div><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
