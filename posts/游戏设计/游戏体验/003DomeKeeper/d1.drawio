@@ -1,0 +1,129 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="DIM-8Rs-ilMbb7DZItU1">
+    <mxGraphModel dx="2881" dy="1201" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-43" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=right;" value="短循环" vertex="1">
+          <mxGeometry height="680" width="810" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-12" edge="1" parent="1" source="cuw2YO0bKPJ4Gp-DOxHj-11" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cuw2YO0bKPJ4Gp-DOxHj-10">
+          <mxGeometry relative="1" x="0.0061" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-13" edge="1" parent="1" source="cuw2YO0bKPJ4Gp-DOxHj-11" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cuw2YO0bKPJ4Gp-DOxHj-8">
+          <mxGeometry relative="1" x="0.0059" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="310" width="250" x="260" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-6" edge="1" parent="1" source="cuw2YO0bKPJ4Gp-DOxHj-1" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cuw2YO0bKPJ4Gp-DOxHj-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-7" edge="1" parent="1" source="cuw2YO0bKPJ4Gp-DOxHj-1" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cuw2YO0bKPJ4Gp-DOxHj-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#EFFFF4;" value="玩家向下深挖&lt;br&gt;探索地块&lt;br&gt;（约15到20分钟）" vertex="1">
+          <mxGeometry height="80" width="160" x="60" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#EFFFF4;" value="获取资源" vertex="1">
+          <mxGeometry height="80" width="160" x="320" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#EFFFF4;" value="发现遗物" vertex="1">
+          <mxGeometry height="80" width="160" x="320" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#EFFFF4;" value="升级采矿能力" vertex="1">
+          <mxGeometry height="80" width="160" x="600" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#EFFFF4;" value="升级防御工事" vertex="1">
+          <mxGeometry height="80" width="160" x="600" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#FFE5DD;" value="控制炮台&lt;br&gt;防御敌人进攻&lt;br&gt;（约3分钟）" vertex="1">
+          <mxGeometry height="80" width="160" x="60" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1--能抵御住敌人来袭&lt;br&gt;2--节省防御来袭时间损耗" vertex="1">
+          <mxGeometry height="30" width="120" x="450" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-18" edge="1" parent="1" source="cuw2YO0bKPJ4Gp-DOxHj-14" style="curved=1;curveGeometry=1;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="cuw2YO0bKPJ4Gp-DOxHj-1" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.0833" as="geometry">
+            <Array as="points" />
+            <mxPoint x="140" y="180" as="sourcePoint" />
+            <mxPoint x="140" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-19" edge="1" parent="1" style="curved=1;curveGeometry=1;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.0143" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="160" />
+              <mxPoint x="480" y="110" />
+            </Array>
+            <mxPoint x="690" y="270" as="sourcePoint" />
+            <mxPoint x="280" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-21" edge="1" parent="1" style="curved=1;curveGeometry=1;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.0782" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="680" />
+              <mxPoint x="220" y="680" />
+            </Array>
+            <mxPoint x="690" y="590" as="sourcePoint" />
+            <mxPoint x="160" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="有更多时间来采矿" vertex="1">
+          <mxGeometry height="30" width="60" x="160" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="更快更高效的采矿" vertex="1">
+          <mxGeometry height="30" width="60" x="400" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE5DD;" value="敌人来袭&lt;div&gt;(每波敌人强度越来越高&lt;br&gt;提供外部压力校验)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="-200" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFFFF4;" value="采矿部分&lt;br&gt;（约向下采矿难度越大&lt;br&gt;提供采矿" vertex="1">
+          <mxGeometry height="80" width="160" x="-200" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-28" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-100" y="370" as="sourcePoint" />
+            <mxPoint x="-100" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-30" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-140" y="180" as="sourcePoint" />
+            <mxPoint x="-140" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;" value="多次循环&lt;br&gt;直到某一终局条件满足&lt;br&gt;例如一定时间&lt;br&gt;发现遗迹" vertex="1">
+          <mxGeometry height="80" width="160" x="-200" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-35" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;" value="敌人每隔一段时间就会袭击基地玩家&lt;div&gt;需要在袭击空袭进行采矿作业&lt;/div&gt;&lt;div&gt;单局内多个这样的往复循环构成了整个单局循环&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="-360" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-37" edge="1" parent="1" source="cuw2YO0bKPJ4Gp-DOxHj-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-41" edge="1" parent="1" source="cuw2YO0bKPJ4Gp-DOxHj-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cuw2YO0bKPJ4Gp-DOxHj-39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-42" edge="1" parent="1" source="cuw2YO0bKPJ4Gp-DOxHj-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="cuw2YO0bKPJ4Gp-DOxHj-40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE5FA;" value="局外养成部分" vertex="1">
+          <mxGeometry height="120" width="160" x="-80" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE5FA;" value="不同的终局方式" vertex="1">
+          <mxGeometry height="80" width="160" x="-80" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-39" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE5FA;" value="不同难度&lt;br&gt;--敌人难度&lt;br&gt;--地图大小" vertex="1">
+          <mxGeometry height="80" width="160" x="-360" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="cuw2YO0bKPJ4Gp-DOxHj-40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE5FA;" value="不同角色&lt;br&gt;以及不同的防御设备" vertex="1">
+          <mxGeometry height="80" width="160" x="320" y="720" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

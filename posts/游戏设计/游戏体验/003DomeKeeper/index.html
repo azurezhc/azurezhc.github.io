@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>StackLands - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/003DomeKeeper/">
+  <meta property="og:site_name" content="azurezhc的游戏开发人生">
+  <meta property="og:title" content="StackLands">
+  <meta property="og:description" content="Dome Keeper Dome Keeper 又称穹顶之下。是一款探索收集塔防类游戏。
+该游戏的背景类似星球探索。在一局游戏开始的时候，可以看到一艘飞船从天而落，随后砸向地面建立一座简易的外星基地。而玩家要做的便是在这个诡异的星球上存活下去。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2025-08-24T00:00:00+00:00">
+    <meta property="article:modified_time" content="2025-08-24T00:00:00+00:00">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="StackLands">
+  <meta name="twitter:description" content="Dome Keeper Dome Keeper 又称穹顶之下。是一款探索收集塔防类游戏。
+该游戏的背景类似星球探索。在一局游戏开始的时候，可以看到一艘飞船从天而落，随后砸向地面建立一座简易的外星基地。而玩家要做的便是在这个诡异的星球上存活下去。">
+<meta name="application-name" content="My cool site">
+<meta name="apple-mobile-web-app-title" content="My cool site">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/003DomeKeeper/" /><link rel="prev" href="http://azurezhc.github.io/posts/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A6%82%E8%A7%88/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A6%82%E8%A7%88/" /><link rel="next" href="http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/002StackLands/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "StackLands",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http:\/\/azurezhc.github.io\/posts\/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1\/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C\/003DomeKeeper\/"
+        },"genre": "posts","wordcount":  2265 ,
+        "url": "http:\/\/azurezhc.github.io\/posts\/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1\/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C\/003DomeKeeper\/","datePublished": "2025-08-24T00:00:00+00:00","dateModified": "2025-08-24T00:00:00+00:00","publisher": {
+            "@type": "Organization",
+            "name": ""},"author": {
+                "@type": "Person",
+                "name": "xxxx"
+            },"description": ""
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || 'auto';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            document.body.setAttribute('theme', isDark? 'dark' : 'light');
+            document.body.setAttribute('cfg-theme', theme);
+          }
+
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="azurezhc的游戏开发人生">主页</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/%E7%A8%8B%E5%BA%8F%E7%9B%AE%E5%BD%95"> 程序 </a><a class="menu-item" href="/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95"> 数学 </a><a class="menu-item" href="/%E8%AE%BE%E8%AE%A1%E7%9B%AE%E5%BD%95"> 设计 </a><a class="menu-item" href="/%E6%9D%82%E8%B0%88%E7%9B%AE%E5%BD%95"> 杂谈 </a><span class="menu-item delimiter"></span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="azurezhc的游戏开发人生">主页</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><a class="menu-item" href="/%E7%A8%8B%E5%BA%8F%E7%9B%AE%E5%BD%95" title="">程序</a><a class="menu-item" href="/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95" title="">数学</a><a class="menu-item" href="/%E8%AE%BE%E8%AE%A1%E7%9B%AE%E5%BD%95" title="">设计</a><a class="menu-item" href="/%E6%9D%82%E8%B0%88%E7%9B%AE%E5%BD%95" title="">杂谈</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust" aria-hidden="true"></i>
+            </a></div>
+    </div>
+</header><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content always-active" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">StackLands</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>xxxx</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2025-08-24">2025-08-24</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 2265 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 5 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#dome-keeper">Dome Keeper</a></li>
+    <li><a href="#模板拆解">模板拆解</a>
+      <ul>
+        <li><a href="#1-产品定位">1. 产品定位</a></li>
+        <li><a href="#2-核心体验">2. 核心体验</a></li>
+        <li><a href="#3-玩法循环">3. 玩法循环</a></li>
+        <li><a href="#4-决策设计">4. 决策设计</a></li>
+        <li><a href="#5-数值系统">5. 数值系统</a></li>
+        <li><a href="#6-美术表现">6. 美术表现</a></li>
+        <li><a href="#7-音频表现">7. 音频表现</a></li>
+      </ul>
+    </li>
+    <li><a href="#个人思考">个人思考</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h1 id="dome-keeper">Dome Keeper</h1>
+<p>Dome Keeper 又称穹顶之下。是一款探索收集塔防类游戏。</p>
+<p>该游戏的背景类似星球探索。在一局游戏开始的时候，可以看到一艘飞船从天而落，随后砸向地面建立一座简易的外星基地。而玩家要做的便是在这个诡异的星球上存活下去。</p>
+<center><img src="./p1.png"></center>
+<p>随后进入主要玩法核心流程：</p>
+<ul>
+<li>玩家控制角色向下深挖，探索资源。</li>
+<li>使用资源升级装备与基地，抵御来袭。</li>
+</ul>
+<h1 id="模板拆解">模板拆解</h1>
+<h2 id="1-产品定位">1. 产品定位</h2>
+<ul>
+<li>我认为该产品的目标玩家是角色扮演，探索与塔防玩家。其体量为中小型游戏，但不是针对零碎时间玩家。基础体验循环上手很快，最短一局只需要几个小时，所以任然需要玩家沉浸其中一段时间。而局外长期养成则可以支持几十小时以上的游玩。</li>
+</ul>
+<h2 id="2-核心体验">2. 核心体验</h2>
+<p>该游戏的核心体验部分建立非常完整。</p>
+<ul>
+<li>玩家的核心体验来自于以下两个方面
+<ul>
+<li>探索未知区域，一方面是为了获取资源，另一方面在未知地块之后也隐藏一些遗迹遗物。这些物品可以影响单局内游玩策略以及方式。</li>
+<li>简易塔防，游戏中玩家抵御来袭的方式主要是控制一个旋转的炮台攻击敌人。这个方式让玩家有一定操作感的同时，也是玩家探索回报的输出区。玩家的资源可以升级基地，提供更强大的防御工具进而提升这一部分体验。</li>
+</ul>
+</li>
+</ul>
+<p>这样一个简单的循环构成了玩家探索与生存的体验。一部分核心乐趣在于探索与发现，而另一部分在潜藏在对抗外星生物之中。</p>
+<h2 id="3-玩法循环">3. 玩法循环</h2>
+<p>该游戏的循环结构大致如下图：</p>
+<center><img src="./d1.drawio.png"></center>
+<p>循环非常完善</p>
+<ul>
+<li>超短循环，每一次采矿之后需要将矿物带回去构成一个超短循环。</li>
+<li>短循环，由每一波敌人来袭构成，需要玩家回去防守，构成了采矿防守的切分。</li>
+<li>单局循环由上述多个短循环构成。</li>
+<li>最后局外部分养成，由多局来解锁，提供了每一局不同的体验变化。</li>
+</ul>
+<h2 id="4-决策设计">4. 决策设计</h2>
+<p>玩家需要在单局内做出的决策有如下几部分</p>
+<ul>
+<li>探索采矿方向</li>
+<li>升级内容，应该优先采矿提高效率，还是该提升防御</li>
+<li>建议塔防控制</li>
+<li>每一波往返要带多少东西</li>
+</ul>
+<p>其核心设计角色主要是前两点。第一个直接影响了玩家可以探索到的东西，尤其是在一片全黑的地图之中。第二点则是经济与军事的经典抉择。</p>
+<h2 id="5-数值系统">5. 数值系统</h2>
+<p>数值部分我觉得主要有几部分</p>
+<ul>
+<li>怪物来袭强度与种类</li>
+<li>地块向下挖掘后的难度</li>
+<li>地块向下挖掘的资源产出</li>
+<li>角色的成长数值</li>
+<li>地图的藏有的物品种类</li>
+</ul>
+<p>先从地块来看：
+根据解析来看，其主要对抗为地块的生命值和钻头的钻力。简单来说，两者升级数值都为指数翻倍成长。这样对于同等级的地块和钻头需要敲击次数一致。</p>
+<ul>
+<li>单格耐久 $=\max(1, 四舍五入(基础值 × 硬度倍数 × 2.1^L))$。基础土为 3，水 +1、铁 +2、钴 +3、装置或动力核心 +6、遗物或开关 +8。内部 sand 对应钴。</li>
+<li>击数 = 向上取整(实际 HP ÷ 单击钻力)</li>
+</ul>
+<p>但是如果没有升级那么敲击次数会是指数翻倍。这种次数的增加玩家比较容易感受到地块变化，可以及时告知玩家，你需要升级了</p>
+<p>怪物部分来看：
+主要为生命值以及炮塔的攻击力对抗。炮台的攻击力也近乎为指数成长。但除了几只大怪的数值以外，大部分怪物维持一个线性水准。
+此外怪物的种类更加丰富，有不同的攻击形式，以及伤害。随着时间推进，每一波来袭的怪物种类变强之外，组合也更加丰富，数量更多。</p>
+<p>玩家升级来看：
+其实游戏还有个核心的超短循环。该循环潜在涉及到玩家的往返用时。用时越快玩家效益越高。</p>
+<h2 id="6-美术表现">6. 美术表现</h2>
+<ul>
+<li>整个美术风格为像素风格。色彩偏压抑重色调。我觉得这是为了配合向地下挖掘的主题，以及游戏方式。因为游戏要向下挖掘，大部分地块都为黑色，表示一种未知。所以色调整体偏重一些。</li>
+<li>整个构图，如前图，是一个2D垂直剖面结构。上下结构很好对应玩家由上向下的探索挖掘流程。游戏过程将向下重力关闭，所以随着向下挖掘会产生一个2D的块状连接区域。</li>
+<li>动画为简单的序列帧动画。</li>
+<li>游戏的整个UI设计倾向于简易化。信息传达尽量直接融合在场景图中，没有过多传统UI框架中的平面Icon文本等提示。即使在主界面各种模式，角色选择部分。也是直接将UI框体嵌入到背景的</li>
+</ul>
+<h2 id="7-音频表现">7. 音频表现</h2>
+<p>整个音乐风格是偏向静谧和略带一些诡异的氛围。</p>
+<ul>
+<li>当处在地下的时候，整体氛围很安静，只有一些风声。</li>
+<li>当玩家采矿跟地块交互的时候，会有音效，并且不同矿物有不同的音效。这提示玩家采到不一样的东西了。</li>
+<li>敌人来袭的时候，会有一种紧张的氛围。并且每个怪物会有各种音效。这些繁杂的音效对比地下额宁静更能带来压力感。</li>
+</ul>
+<h1 id="个人思考">个人思考</h1>
+<p>整个游戏我觉得体验与循环建立的相当完整。其实这样一套体验背后，看下来，跟RTS有一定相似之处。尤其是经济与军事的抉择部分。RTS有一个很重要的组成部分，就是发展与防守的抉择。如果开局贪发展，很有可能被敌人一波冲死。如果大力发展军事，那么必然后期经济跟不上。这里类似。</p>
+<p>但这个游戏在探索上面跟重，比起很多RTS的核心抉择上。这部分探索被很好的放大了，响应的游戏设计降低了战斗的压力感，告知玩家什么时候敌人会来。你只需要估算好时间做好准备即可。</p>
+<p>几个细节的感悟：</p>
+<ul>
+<li>
+<p>虽然整个地图是上下剖面结构，这也直接表明了游戏的探索方式类似于2D块状探索。但是设计上，却尽量避免了重力的设计。玩家基本都是可以上下左右随意移动。我觉得这对设计体验很重要，避免了玩家因为向下挖的概念，但不得不上下翻坡的一些过程。很细节的调整。</p>
+</li>
+<li>
+<p>最核心的小循环并不是采集与塔防，其实是玩家一次次采矿拉回去。</p>
+</li>
+</ul>
+<p>这是个超短的循环，他并没有设计采到矿之后直接进入背包，而是让玩家必须一波波拉回去。玩家可能在这个过程中感到厌烦么？我觉得是会，他甚至让玩家感觉到黑奴。随着越挖越深，玩家往返的用时也越来越大。此时玩家就会开始解决这个问题。而这也是游戏一层深的体验部分。</p>
+<p>为了这部分循环。甚至设计了，最大载荷。如果所携带矿物过多会极大拖慢速度。这是的玩家每次都要决策带多少东西来效率最大化。这是个极短极快的抉择。所以设计的反馈也很明显，多带一块基本速度慢到10%。</p>
+</div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2025-08-24</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/posts/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A6%82%E8%A7%88/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A6%82%E8%A7%88/" class="prev" rel="prev" title="线性代数"><i class="fas fa-angle-left" aria-hidden="true"></i>线性代数</a>
+            <a href="/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/002StackLands/" class="next" rel="next" title="StackLands">StackLands<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+</div>
+</article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.159.2">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 1.0.0"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2022 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">xxxx</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/copy-tex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/mhchem.min.js"></script><script>window.config={"comment":{},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false}};</script><script src="/js/theme.js"></script></body>
+</html>
