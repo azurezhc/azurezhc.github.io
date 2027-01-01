@@ -3,10 +3,10 @@
         <title>所有文章 - azurezhc的游戏开发人生</title>
         <link>http://azurezhc.github.io/posts/</link>
         <description>所有文章 | azurezhc的游戏开发人生</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sat, 26 Dec 2026 15:20:32 &#43;0800</lastBuildDate><atom:link href="http://azurezhc.github.io/posts/" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sat, 26 Dec 2026 19:16:59 &#43;0800</lastBuildDate><atom:link href="http://azurezhc.github.io/posts/" rel="self" type="application/rss+xml" /><item>
     <title></title>
     <link>http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/000%E6%8B%86%E8%A7%A3%E6%A8%A1%E6%9D%BF/</link>
-    <pubDate>Sat, 26 Dec 2026 15:20:32 &#43;0800</pubDate>
+    <pubDate>Sat, 26 Dec 2026 19:16:59 &#43;0800</pubDate>
     <author>azurezhc</author>
     <guid>http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/000%E6%8B%86%E8%A7%A3%E6%A8%A1%E6%9D%BF/</guid>
     <description><![CDATA[<h1 id="游戏名称">游戏名称</h1>
@@ -63,7 +63,9 @@
 <li>最值得借鉴的三个设计</li>
 <li>最想改进的三个地方</li>
 <li>如果由我设计，会如何变化</li>
-</ul>]]></description>
+</ul>
+<h1 id="感受切分">感受切分</h1>
+<p>可以切分三个部分</p>]]></description>
 </item>
 <item>
     <title>01UV坐标操控</title>

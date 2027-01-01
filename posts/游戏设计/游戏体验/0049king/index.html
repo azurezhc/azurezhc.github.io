@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>StackLands - azurezhc的游戏开发人生</title><meta name="Description" content="一个热爱游戏的平凡程序"><meta property="og:url" content="http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/0049king/">
+  <meta property="og:site_name" content="azurezhc的游戏开发人生">
+  <meta property="og:title" content="StackLands">
+  <meta property="og:description" content="9King 九王 九王是一款卡牌自走棋类游戏。
+该游戏背景是玩家扮演九个国家的王之一，通过打出手上的卡牌来建造建筑物，或者招募军队。之后跟来犯的敌军交战，阻止敌军攻入我方基地。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2025-08-24T00:00:00+08:00">
+    <meta property="article:modified_time" content="2027-01-01T18:37:21+08:00">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="StackLands">
+  <meta name="twitter:description" content="9King 九王 九王是一款卡牌自走棋类游戏。
+该游戏背景是玩家扮演九个国家的王之一，通过打出手上的卡牌来建造建筑物，或者招募军队。之后跟来犯的敌军交战，阻止敌军攻入我方基地。">
+<meta name="application-name" content="My cool site">
+<meta name="apple-mobile-web-app-title" content="My cool site">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/0049king/" /><link rel="prev" href="http://azurezhc.github.io/posts/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A6%82%E8%A7%88/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A6%82%E8%A7%88/" /><link rel="next" href="http://azurezhc.github.io/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/003DomeKeeper/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "StackLands",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http:\/\/azurezhc.github.io\/posts\/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1\/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C\/0049king\/"
+        },"genre": "posts","wordcount":  3743 ,
+        "url": "http:\/\/azurezhc.github.io\/posts\/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1\/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C\/0049king\/","datePublished": "2025-08-24T00:00:00+08:00","dateModified": "2027-01-01T18:37:21+08:00","publisher": {
+            "@type": "Organization",
+            "name": ""},"author": {
+                "@type": "Person",
+                "name": "azurezhc"
+            },"description": ""
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || 'auto';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            document.body.setAttribute('theme', isDark? 'dark' : 'light');
+            document.body.setAttribute('cfg-theme', theme);
+          }
+
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="azurezhc的游戏开发人生">主页</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/%E7%A8%8B%E5%BA%8F%E7%9B%AE%E5%BD%95"> 程序 </a><a class="menu-item" href="/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95"> 数学 </a><a class="menu-item" href="/%E8%AE%BE%E8%AE%A1%E7%9B%AE%E5%BD%95"> 设计 </a><a class="menu-item" href="/%E6%9D%82%E8%B0%88%E7%9B%AE%E5%BD%95"> 杂谈 </a><span class="menu-item delimiter"></span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="azurezhc的游戏开发人生">主页</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><a class="menu-item" href="/%E7%A8%8B%E5%BA%8F%E7%9B%AE%E5%BD%95" title="">程序</a><a class="menu-item" href="/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95" title="">数学</a><a class="menu-item" href="/%E8%AE%BE%E8%AE%A1%E7%9B%AE%E5%BD%95" title="">设计</a><a class="menu-item" href="/%E6%9D%82%E8%B0%88%E7%9B%AE%E5%BD%95" title="">杂谈</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust" aria-hidden="true"></i>
+            </a></div>
+    </div>
+</header><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content always-active" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">StackLands</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>azurezhc</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2025-08-24">2025-08-24</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 3743 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 8 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#9king-九王">9King 九王</a>
+      <ul>
+        <li><a href="#1-产品定位">1. 产品定位</a></li>
+        <li><a href="#2-核心体验">2. 核心体验</a></li>
+        <li><a href="#3-玩法循环">3. 玩法循环</a></li>
+        <li><a href="#4-决策设计">4. 决策设计</a></li>
+        <li><a href="#5-数值系统">5. 数值系统</a></li>
+        <li><a href="#6-美术表现">6. 美术表现</a></li>
+        <li><a href="#7-音频表现">7. 音频表现</a></li>
+      </ul>
+    </li>
+    <li><a href="#8-个人思考">8. 个人思考</a>
+      <ul>
+        <li><a href="#先说说几个体验比较深的地方">先说说几个体验比较深的地方</a></li>
+        <li><a href="#感觉几个不好的点">感觉几个不好的点</a></li>
+        <li><a href="#如果由我设计会如何变化">如果由我设计，会如何变化</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h1 id="9king-九王">9King 九王</h1>
+<p>九王是一款卡牌自走棋类游戏。</p>
+<p>该游戏背景是玩家扮演九个国家的王之一，通过打出手上的卡牌来建造建筑物，或者招募军队。之后跟来犯的敌军交战，阻止敌军攻入我方基地。</p>
+<center><img src="./p1.png"></center>
+(局内主要界面)
+<p>游戏的主要部分可分为两个阶段</p>
+<ul>
+<li>构筑阶段：打出卡牌，构筑战场阶段</li>
+<li>交战阶段：军队与来敌军交战阶段</li>
+</ul>
+<p>打出卡牌对应玩家选择策略阶段，当玩家的卡牌数少于三张时则立即进入交战阶段。</p>
+<p>而交战阶段则是军队自动与敌人进行交战，如果全歼敌军则成功守住了国家，反之敌人攻入你会失去一条生命。失去三条生命之后，你就失败了。</p>
+<p>每守住一轮进攻，游戏推进一年。当推进到33年后会迎来一个国家使徒军队的袭击，可以认为是这个游戏的一个阶段性Boss。守住之后，可以选择结算游戏或者继续进行下去无限游戏。</p>
+<p>所以整个流程看上去很像是一款极度简化的自走棋游戏。</p>
+<h2 id="1-产品定位">1. 产品定位</h2>
+<ul>
+<li>目标玩家</li>
+</ul>
+<p>我觉得这个游戏的主要受众是Rogue策略自走棋类用户。</p>
+<p>其实自走棋部分特性非常适配Rogue部分。因为自走棋游戏目前都存在一个构筑成长阶段。这实际上是一个循环强化阶段，通过不断循环来强化自己的战力。随后通过一个方式输出反馈给玩家，他所做出的决定的效果。</p>
+<p>经典的自走棋是通过购买棋子，然后棋子战斗来实现这个循环。</p>
+<p>而9King则对这个循环做了极度精粹。</p>
+<p>循环强化阶段：分析战场局面，打出一张牌，强化自己的军队。
+输出反馈阶段：军队战斗，获胜场面反馈做出的决定。</p>
+<p>所以我认为既覆盖了面较广的Rogue用户，同时也吸纳了部分自走棋玩家。</p>
+<h2 id="2-核心体验">2. 核心体验</h2>
+<p>游戏中玩家扮演一国国王，做出政策决定，强化国家，抵抗来袭。前期力求抵御来袭稳住国家，后期则力压他国，寻求君临世界。</p>
+<ul>
+<li>核心乐趣</li>
+</ul>
+<p>我觉得有如下几个卖点：</p>
+<ul>
+<li>大规模小兵自动战斗的爽感。看到己方一群小人碾过对方，有种蝗虫过境的的爽感。</li>
+<li>打牌强化国家的策略体验。每个卡牌之间存在策略联动，通过部署位置，选择卡牌来强化自己的军队。这些策略部分结合最后数值爽感，可以让玩家感觉到自己决定的至关重要，卓有成效。</li>
+<li>数值膨胀的爽快感。游戏数值设计基于触发之后按百分比成长，这种成长是一种指数爆炸。随着大量小兵建筑有种黑云压城的爽感。</li>
+</ul>
+<ul>
+<li>游戏时长</li>
+</ul>
+<p>这个游戏的时长，根据不同体验目标略有区别。游戏单局游戏分成了两个主要阶段，可以以33年为界。33年会进行一场boss战，战后玩家可以选择继续或者结算。以此为界可以看到两种体验阶段。</p>
+<ul>
+<li>策略阶段：33年以前，此时随着选择难度，敌人成长接近线性。如果一开始就依靠指数成长则数值基数过低，难以抵挡敌袭过早灭亡。</li>
+<li>爆炸阶段：33年左右，此时应该找到一个根据机制指数成长的套路。不断强化指数成长的数值，让自己的军队达到核爆效应。</li>
+</ul>
+<h2 id="3-玩法循环">3. 玩法循环</h2>
+<ul>
+<li>1分钟循环
+玩家打出手上一张牌之后进入交战阶段构成了最短循环。</li>
+<li>10分钟循环
+游戏中连续多年，不通事件构成一个短循环。校验这一段时间玩家的决策。</li>
+<li>1小时循环
+我认为可以以到33年为期限的循环。这是游戏中一个里程碑节点目标，当玩到这个时候是玩家的基本套路已经成型，随后阶段实际上是玩家套路的指数膨胀阶段。</li>
+<li>长期循环
+无限模式可以持续玩下去，直到99年。这部分主要是玩家不断强化自己的套路流程。使得数值成长比敌人膨胀更快。这个阶段敌人的数值会与前面不同，改为指数结构。而到99年之后，玩家可以感觉到自己的套路成型后的界限。此时也可以选择继续，或者停止。</li>
+<li>局外循环
+玩家可以不断游玩解锁不同的初始阵营国王，以及可以使用的特权。初始阵营国外有不同的牌组，决定了议政效果。这些会改变玩家游戏中的build方式以及方向</li>
+</ul>
+<p>整个循环大致如下图：</p>
+<center><img src="./d1.drawio.png"></center>
+<h2 id="4-决策设计">4. 决策设计</h2>
+<p>游戏中的决策设计主要为两点</p>
+<ul>
+<li>添加新卡牌的时候选择哪一张，或者重随。</li>
+<li>打出卡牌时候卡牌选择以及顺序。</li>
+</ul>
+<p>此外还有一些事件选择决策</p>
+<ul>
+<li>商店事件时购买的卡牌以及是否重随。</li>
+<li>外交事件时选择交战的阵营。这部分影响每回合循环中可以拿到哪些卡牌。</li>
+<li>皇家议政时选择的常驻效果。这部分影响长远的构筑。</li>
+</ul>
+<p>除此之外局外部分有一些</p>
+<ul>
+<li>初始国国王的选择</li>
+<li>进入游戏时是否带有某些特权</li>
+<li>初始游玩的难度</li>
+</ul>
+<p>其中最核心的决策，添加卡牌，以及打出卡牌，决定了玩家的构筑流程。是主要的策略体验部分。这个部分玩家要找到抗衡敌人的方式，以及最后成长的套路结构。</p>
+<p>而外交事件则侧面影响了玩家的选择范围，因为卡牌来自于交战阵营，想要什么卡牌得找到交战对方。</p>
+<p>皇家议政则强化放大玩家所构思的套路。</p>
+<h2 id="5-数值系统">5. 数值系统</h2>
+<ul>
+<li>成长曲线与难度曲线</li>
+</ul>
+<p>游戏的数值设计实际上是指数爆炸的设计结构。但明显看到可以细分连个阶段：</p>
+<ul>
+<li>卡牌的策略阶段</li>
+</ul>
+<p>这部分即早期玩家游玩阶段。这个时候敌人是根据难度设定好的近似于线性。这个时候更看重战力的直接增长。每一张牌能带来多少输出效果，如果只看重指数结构，因为数值较低，成长较慢会被敌人直接按死。</p>
+<ul>
+<li>数值膨胀阶段</li>
+</ul>
+<p>在抗击敌人的同时要找到一个可以指数成长的套路结构。这是后期战胜敌人的必经之路。实际上从33年前中间某一个阶段开始，如果自己的指数成长开始显现，玩家会明显感觉到自己的套路碾压对面。</p>
+<center><img src="./p2.png"></center>
+<h2 id="6-美术表现">6. 美术表现</h2>
+<p>整个美术风格如图，以2D像素风格为主。同时最明显的特征是密密麻麻的小兵，小兵基本以几个像素块构成。形体上跟卡牌上的立绘相似即可。这与后面带来的某些体验也类似。</p>
+<ul>
+<li>配色 构图</li>
+</ul>
+<p>配色每个阵营国王有不同的颜色倾向。这个阵营的卡牌也具有相同颜色特征。色块明显较大。</p>
+<p>构图以固定俯视角为主。在战略操作界面时镜头为固定视角，无法移动。涵盖整个场地。当进入战斗的时候镜头水平移动到战场并固定。</p>
+<ul>
+<li>动画 特效</li>
+</ul>
+<p>整个物体的动画特效也都比较简单。基本为简单的像素周期动画。</p>
+<h2 id="7-音频表现">7. 音频表现</h2>
+<p>因为风格也比较简单。但音效比较强。当有交互操作的时候都带有明显的音效音。其中最突出的是小兵战斗的声音，死亡时会发出不同的声音，对战斗有很大的提升效果。</p>
+<h1 id="8-个人思考">8. 个人思考</h1>
+<h2 id="先说说几个体验比较深的地方">先说说几个体验比较深的地方</h2>
+<ul>
+<li><strong>数值膨胀快感</strong></li>
+</ul>
+<p>这个游戏虽然是个自走棋游戏。但是其极度简化复杂策略，将最终的输出端口定在了数值膨胀上面。游戏中基于基础设计，有各种 如果xx则增加yy%的设计。这导致随着游戏时间的增加最后必然会进入一个指数膨胀的过程。</p>
+<p>这导致数值的反馈非常明显，配合满地小兵，数值反馈给出的是一种碾压过程。同时另一点因为机制很直接，玩家很容易get到自己套路的核心关键点。设计&ndash;如果xx则增加yy%。当数值起来时，很直接的引导就是进行xx操作。不断强化和周期xx操作即可。</p>
+<ul>
+<li><strong>无限模式</strong></li>
+</ul>
+<p>而且这个游戏提供了无限模式，在大部分自走棋游戏中，尤其是在线PVP类型中。因为对局有限，往往自己套路大成的时候游戏也结束了。这导致我无法体验构筑大成的感觉，时常感觉自己套路很强但无处发挥。</p>
+<p>游戏结合指数膨胀，提供了无限模式。可以让玩家体会自己构筑成功之后的无敌强大。</p>
+<center><img src="./p4.png"></center>
+<ul>
+<li><strong>细节表现设计</strong></li>
+</ul>
+<p>下面是我觉得配合这个框架两个不错设计的点</p>
+<ul>
+<li>大面积小兵黑云压城的碾压感，数值碾压的反馈。</li>
+<li>随着数值越来越大的怪，只管凸显了数值膨胀的大。</li>
+</ul>
+<br/>
+<ul>
+<li><strong>策略与数值的巧妙切分</strong></li>
+</ul>
+<p>随着游戏难度的不同，可以感受到设计者在游戏数值上的功力。对于早期的强度，必须要一些策略来挺住，这些策略并不能是简单的奔着指数膨胀而去。因为成长过慢会被敌人碾死。所以要看如何快速的增强战力，定住敌人的攻击同时，找到一个行之有效的膨胀方式。</p>
+<p>而进入膨胀之后，操作切换了，不需要在构思卡牌之间如何快速增强。只要围绕自己的套路不断翻倍即可。非常巧妙的结合切分。</p>
+<ul>
+<li><strong>可以传播一切的增强塔</strong></li>
+</ul>
+<p>游戏中有个增强塔可以传播收到的增强。所以直观想法是其作用是将相邻强化传播出去。但是有些是全局强化，这些强化就会被传播塔很有用。他会将某些效果强化传播。</p>
+<p>一般来说想到强化都会是数值强化。但他实际可以传对玩家有利的概念，而并不单单是数值。例如升级这个概念，他也可以传递给周围的人。</p>
+<p>同时可以发现这些塔可以产生级联效果，有一个沿着线性传播出去。我觉得单单是这个概念效果就足够有趣。</p>
+<p>同时游戏中还有一些其他有意思的塔可以体验。</p>
+<center><img src="./p3.png"></center>
+<p>(二维传播塔部分布局就很有意思)</p>
+<h2 id="感觉几个不好的点">感觉几个不好的点</h2>
+<ul>
+<li><strong>无限模式下可能必然的无意义操作</strong></li>
+</ul>
+<p>实际上感觉这是数值为导向的必然结果。实际上前面也说了，无线模式有好处，可以让玩家知道自己的套路上限在何方。但这个套路部分，以游戏框架来说必然是不断重复。</p>
+<p>以前面达到上限$10^{300}$次来说。其是通过如下循环构成的</p>
+<ul>
+<li>有一个建筑，弃牌时，相邻建筑获得$+2\%$生命值和攻击力</li>
+<li>有个议政，弃牌时获得一张摧毁</li>
+</ul>
+<p>所以套路结构很明显，不断升级建筑，强化可以弃牌次数。随着套路加深，玩家操作次数也变多，不断在思考怎么弃更多的牌，但实际上套路结构是固定的。实际上最后会有一定重复感。</p>
+<ul>
+<li><strong>数值巨大之后不知道为何而输</strong></li>
+</ul>
+<p>前面也提到爽感的反馈是从军队交战来体现的。碾压敌人时自然是爽的。但是也偶有出现，我数值如此强大为什么依然胜不了的情况。</p>
+<p>这个时候不免会疑虑是自己数值没跟上还是兵种组合问题。如果是数值那么实际上很快，你的国家会负面，因为成长完全跟不上对方数值。</p>
+<p>但是有些情况存在一些组合问题，例如兵种索敌问题导致某些情况下再强大的数值也会被击败。例如时间国王有个兵会复制自身，当他数值强大的时候所有近战实际上被拖住就会被吞噬。同时这类兵种会被只打远程的兵轻易击溃。但这个问题在较大数值情况下比较难以观察到。</p>
+<p>其实不单是输的情况，很多赢的情况也潜藏了这类问题。不知为何而赢，是不是我这个兵种机制不够强力。</p>
+<h2 id="如果由我设计会如何变化">如果由我设计，会如何变化</h2>
+<p>暂无，继续思考</p>
+</div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2027-01-01</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/posts/%E6%95%B0%E5%AD%A6%E7%9B%AE%E5%BD%95/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A6%82%E8%A7%88/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%A6%82%E8%A7%88/" class="prev" rel="prev" title="线性代数"><i class="fas fa-angle-left" aria-hidden="true"></i>线性代数</a>
+            <a href="/posts/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/003DomeKeeper/" class="next" rel="next" title="StackLands">StackLands<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+</div>
+</article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.159.2">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 1.0.0"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2022 - 2027</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">azurezhc</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/copy-tex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/mhchem.min.js"></script><script>window.config={"comment":{},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false}};</script><script src="/js/theme.js"></script></body>
+</html>
